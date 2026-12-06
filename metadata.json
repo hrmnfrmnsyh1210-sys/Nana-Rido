@@ -1,0 +1,6 @@
+{
+  "name": "Undangan Pernikahan Nurjannah & Afrido",
+  "description": "Undangan pernikahan digital interaktif Nurjannah, S.Kom & Afrido Safrian, S.Sos — Minggu, 03 Januari 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
