@@ -2,24 +2,30 @@
 
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  --color-oxblood-950: #2A060C;
-  --color-oxblood-900: #3A0A14;
-  --color-plum-800: #5B0E33;
-  --color-plum-700: #6E1440;
-  --color-blush-50: #FCF4F6;
-  --color-blush-100: #F8EAEE;
-  --color-blush-200: #EED5DC;
+  --color-burgundy-950: #24040C;
+  --color-burgundy-900: #3D0814;
+  --color-burgundy-800: #5B0D22;
+  --color-burgundy-700: #7A1530;
+  --color-gold-300: #F3E1B6;
+  --color-gold-400: #DEC07C;
+  --color-gold-500: #C8A054;
+  --color-gold-600: #9E7834;
+  --color-ivory-50: #FDF9F5;
+  --color-ivory-100: #F8EFE7;
+  --color-ivory-200: #EFE0D4;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FCF4F6;
-    color: #3A0A14;
+    background-color: #24040C;
+    color: #2D0610;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -38,4 +44,72 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.gold-foil-text {
+  background: linear-gradient(135deg, #F5E5BD 0%, #D4AF6A 45%, #F8ECCB 70%, #B3883C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.burgundy-velvet-bg {
+  background: radial-gradient(circle at 50% 18%, #6D112A 0%, #440918 52%, #24040C 100%);
+}
+
+.silk-ivory-card {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF2EA 100%);
+}
+
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 244, 214, 0.32) 50%,
+    transparent 100%
+  );
+  animation: goldShimmer 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.foil-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.foil-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(245, 229, 189, 0.14) 50%,
+    transparent 100%
+  );
+  animation: goldShimmer 5.2s ease-in-out infinite;
+  pointer-events: none;
 }

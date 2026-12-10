@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { CalendarPlus } from 'lucide-react';
 import { InvitationData } from '../types/invitation';
 
@@ -84,35 +85,54 @@ export const CountdownStrip: React.FC<CountdownStripProps> = ({ invitation }) =>
   ];
 
   return (
-    <div className="w-full max-w-xl mx-auto">
+    <div className="w-full max-w-md mx-auto">
       {timeLeft.isPast ? (
-        <p className="text-center font-serif text-lg text-[#5B0E33]">
+        <p className="text-center font-serif text-lg text-[#5B0D22]">
           Alhamdulillah acara telah berlangsung dengan penuh keberkahan.
         </p>
       ) : (
-        <div className="grid grid-cols-4 gap-3 sm:gap-5 border-y border-[#5B0E33]/15 py-5">
-          {units.map((unit) => (
-            <div key={unit.label} className="text-center">
-              <div className="font-serif text-3xl sm:text-4xl font-semibold text-[#3A0A14] tabular-nums leading-none">
-                {String(unit.value).padStart(2, '0')}
+        <div className="grid grid-cols-4 gap-2 sm:gap-3">
+          {units.map((unit) => {
+            const formatted = String(unit.value).padStart(2, '0');
+            return (
+              <div
+                key={unit.label}
+                className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#5B0D22] to-[#2B050F] border border-[#C8A054]/45 py-3 px-1.5 text-center shadow-md"
+              >
+                <div className="h-9 sm:h-11 flex items-center justify-center overflow-hidden">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={formatted}
+                      initial={{ y: 10, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -10, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="font-serif text-2xl sm:text-3xl font-semibold text-[#F5E5BD] tabular-nums leading-none block"
+                    >
+                      {formatted}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+                <div className="mt-1 text-[10px] sm:text-xs font-sans uppercase tracking-wider text-[#DEC07C]/85">
+                  {unit.label}
+                </div>
               </div>
-              <div className="mt-1.5 text-xs font-sans text-[#6E1440]/80 tracking-wide">
-                {unit.label}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
-      <div className="mt-4 flex justify-center">
-        <button
+      <div className="mt-5 flex justify-center">
+        <motion.button
           type="button"
           onClick={handleDownloadIcs}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[#5B0E33] border border-[#5B0E33]/30 rounded-md hover:bg-[#F8EAEE] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.97 }}
+          className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] text-xs font-medium text-[#3D0814] bg-[#FAF2EA] border border-[#C8A054]/60 rounded-full hover:bg-[#F3E1B6]/35 transition-colors shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <CalendarPlus className="w-4 h-4" />
+          <CalendarPlus className="w-4 h-4 text-[#9E7834]" />
           Simpan ke Kalender
-        </button>
+        </motion.button>
       </div>
     </div>
   );

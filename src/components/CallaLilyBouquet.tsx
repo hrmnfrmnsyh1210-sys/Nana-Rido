@@ -6,331 +6,193 @@ interface CallaLilyBouquetProps {
   animate?: boolean;
 }
 
+/**
+ * Lush Royal Burgundy Rose & Peony Bouquet with Gold Eucalyptus and Champagne Satin Ribbon.
+ */
 export const CallaLilyBouquet: React.FC<CallaLilyBouquetProps> = ({
   className = 'w-full h-auto',
   animate = true,
 }) => {
   return (
     <svg
-      viewBox="0 0 320 520"
+      viewBox="0 0 320 480"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="lilyOuterA" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#B55D86" />
-          <stop offset="45%" stopColor="#6D1F45" />
-          <stop offset="100%" stopColor="#2F0718" />
+        <radialGradient id="bqRoseOuter" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stopColor="#CE4F72" />
+          <stop offset="55%" stopColor="#7A1330" />
+          <stop offset="100%" stopColor="#2B050F" />
+        </radialGradient>
+        <radialGradient id="bqRoseMid" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stopColor="#E5829B" />
+          <stop offset="55%" stopColor="#941B3C" />
+          <stop offset="100%" stopColor="#460819" />
+        </radialGradient>
+        <radialGradient id="bqRoseCore" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stopColor="#F6BAC8" />
+          <stop offset="60%" stopColor="#A92548" />
+          <stop offset="100%" stopColor="#5B0D22" />
+        </radialGradient>
+        <linearGradient id="bqStem" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#6D5322" />
+          <stop offset="50%" stopColor="#C8A054" />
+          <stop offset="100%" stopColor="#523D17" />
         </linearGradient>
-        <linearGradient id="lilyInnerA" x1="20%" y1="0%" x2="80%" y2="100%">
-          <stop offset="0%" stopColor="#8E3862" />
-          <stop offset="55%" stopColor="#460B27" />
-          <stop offset="100%" stopColor="#1B030E" />
+        <linearGradient id="bqLeafLight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#E6C985" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#7C5D24" stopOpacity="0.92" />
         </linearGradient>
-        <linearGradient id="lilyOuterB" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#C47498" />
-          <stop offset="50%" stopColor="#77264D" />
-          <stop offset="100%" stopColor="#35081B" />
+        <linearGradient id="bqLeafDark" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#9E7E3C" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#483412" stopOpacity="0.9" />
         </linearGradient>
-        <linearGradient id="lilyRimHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#EAD0DC" stopOpacity="0.95" />
-          <stop offset="65%" stopColor="#9B4A70" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#3E0922" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#4F6B28" />
-          <stop offset="45%" stopColor="#8AA84B" />
-          <stop offset="100%" stopColor="#3E571D" />
-        </linearGradient>
-        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#7C9A42" />
-          <stop offset="100%" stopColor="#384F1A" />
-        </linearGradient>
-        <linearGradient id="spadixGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#F8EBC7" />
-          <stop offset="100%" stopColor="#C9A35E" />
-        </linearGradient>
-        <linearGradient id="ribbonCream" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="bqRibbonCream" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#FDF9F2" />
-          <stop offset="55%" stopColor="#ECE1CE" />
-          <stop offset="100%" stopColor="#C9B99F" />
+          <stop offset="55%" stopColor="#EFE3CE" />
+          <stop offset="100%" stopColor="#C9B28B" />
         </linearGradient>
-        <linearGradient id="ribbonShadow" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D6C6AE" />
-          <stop offset="100%" stopColor="#9E8B70" />
+        <linearGradient id="bqRibbonShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#D6C2A0" />
+          <stop offset="100%" stopColor="#9A835E" />
         </linearGradient>
       </defs>
 
-      {/* Subtle Botanical Leaves Behind Stems */}
+      {/* Stems & Leaves */}
       <motion.g
-        style={{ transformOrigin: '140px 460px' }}
+        style={{ transformOrigin: '160px 440px' }}
         animate={animate ? { rotate: [-1.2, 1.4, -1.2] } : undefined}
         transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <path
-          d="M126 420 C65 360, 42 290, 64 235 C92 275, 118 345, 134 420 Z"
-          fill="url(#leafGrad)"
-          opacity="0.72"
-        />
-        <path
-          d="M156 430 C212 375, 250 315, 244 260 C210 292, 178 355, 152 430 Z"
-          fill="url(#leafGrad)"
-          opacity="0.65"
-        />
+        <path d="M110 155 C124 250, 146 350, 156 446" stroke="url(#bqStem)" strokeWidth="7" strokeLinecap="round" />
+        <path d="M180 120 C172 230, 165 340, 160 446" stroke="url(#bqStem)" strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M235 215 C208 295, 184 365, 166 446" stroke="url(#bqStem)" strokeWidth="6.5" strokeLinecap="round" />
+        <path d="M72 240 C102 310, 130 375, 150 446" stroke="url(#bqStem)" strokeWidth="6.5" strokeLinecap="round" />
+
+        {/* Eucalyptus Fan Leaves */}
+        <path d="M136 330 C76 284, 46 218, 62 162 C98 202, 124 265, 142 330 Z" fill="url(#bqLeafDark)" />
+        <path d="M184 334 C244 290, 276 226, 264 170 C226 208, 198 268, 178 334 Z" fill="url(#bqLeafDark)" />
+        <path d="M148 220 C112 162, 110 98, 140 52 C164 98, 164 162, 154 220 Z" fill="url(#bqLeafLight)" />
+        <path d="M174 226 C214 172, 234 114, 218 66 C188 106, 174 168, 168 226 Z" fill="url(#bqLeafLight)" />
+        <path d="M116 290 C68 278, 32 288, 14 316 C48 320, 84 310, 116 290 Z" fill="url(#bqLeafLight)" opacity="0.88" />
+        <path d="M204 292 C252 280, 288 290, 306 318 C272 322, 236 312, 204 292 Z" fill="url(#bqLeafLight)" opacity="0.88" />
       </motion.g>
 
-      {/* Stem & Bloom 1 (Top Left - tall hero bloom) */}
+      {/* Top-Center Hero Peony/Rose */}
       <motion.g
-        style={{ transformOrigin: '134px 495px' }}
-        initial={animate ? { opacity: 0, scale: 0.92, rotate: -4 } : undefined}
-        animate={
-          animate
-            ? {
-                opacity: 1,
-                scale: 1,
-                rotate: [-1.6, 1.8, -1.6],
-              }
-            : undefined
-        }
-        transition={
-          animate
-            ? {
-                opacity: { duration: 0.9, ease: 'easeOut' },
-                scale: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
-                rotate: { duration: 6.5, repeat: Infinity, ease: 'easeInOut' },
-              }
-            : undefined
-        }
+        style={{ transformOrigin: '168px 136px' }}
+        animate={animate ? { rotate: [-1.5, 1.5, -1.5], scale: [1, 1.02, 1] } : undefined}
+        transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <path
-          d="M84 148 C96 250, 128 360, 134 495"
-          stroke="url(#stemGrad)"
-          strokeWidth="9"
-          strokeLinecap="round"
-        />
-        <g transform="translate(8, 12)">
+        <g transform="translate(172, 130)">
+          <ellipse cx="0" cy="-34" rx="34" ry="24" fill="url(#bqRoseOuter)" transform="rotate(-8)" />
+          <ellipse cx="32" cy="-8" rx="30" ry="25" fill="url(#bqRoseOuter)" transform="rotate(38)" />
+          <ellipse cx="16" cy="30" rx="33" ry="24" fill="url(#bqRoseOuter)" transform="rotate(-22)" />
+          <ellipse cx="-26" cy="22" rx="31" ry="24" fill="url(#bqRoseOuter)" transform="rotate(24)" />
+          <ellipse cx="-32" cy="-14" rx="28" ry="22" fill="url(#bqRoseOuter)" transform="rotate(-38)" />
+
+          <path d="M-28 -10 C-26 -34, 20 -40, 32 -12 C22 -18, -14 -18, -28 -10 Z" fill="url(#bqRoseMid)" />
+          <path d="M26 -20 C44 2, 26 38, -6 34 C12 20, 20 0, 26 -20 Z" fill="url(#bqRoseMid)" />
+          <path d="M-32 4 C-34 32, 6 44, 24 20 C4 22, -18 18, -32 4 Z" fill="url(#bqRoseMid)" />
+
+          <circle cx="0" cy="0" r="20" fill="url(#bqRoseCore)" />
           <path
-            d="M34 44 C10 66, 20 116, 62 152 C74 162, 85 156, 92 142 C110 105, 118 68, 98 42 C78 18, 48 26, 34 44 Z"
-            fill="url(#lilyInnerA)"
-          />
-          <path
-            d="M32 45 C14 78, 38 128, 72 152 C82 157, 90 150, 96 134 C118 82, 132 58, 145 50 C115 56, 96 36, 76 28 C58 21, 40 28, 32 45 Z"
-            fill="url(#lilyOuterA)"
-          />
-          <path
-            d="M34 44 C46 27, 68 25, 86 35 C106 46, 124 54, 142 50"
-            stroke="url(#lilyRimHighlight)"
-            strokeWidth="2.5"
+            d="M-13 -3 C-12 -16, 12 -17, 14 -1 C12 12, -7 13, -9 2 C-9 -6, 5 -8, 6 -1"
+            stroke="#FCE4EB"
+            strokeWidth="1.8"
             strokeLinecap="round"
+            opacity="0.65"
           />
-          <path
-            d="M74 114 C69 92, 65 74, 66 56"
-            stroke="url(#spadixGrad)"
-            strokeWidth="6.5"
-            strokeLinecap="round"
-          />
+          <circle cx="0" cy="-1" r="3.5" fill="#F5E5BD" />
         </g>
       </motion.g>
 
-      {/* Stem & Bloom 2 (Center-Right Hero Bloom) */}
+      {/* Left Companion Rose */}
       <motion.g
-        style={{ transformOrigin: '146px 495px' }}
-        initial={animate ? { opacity: 0, scale: 0.9, rotate: 4 } : undefined}
-        animate={
-          animate
-            ? {
-                opacity: 1,
-                scale: 1,
-                rotate: [1.5, -1.7, 1.5],
-              }
-            : undefined
-        }
-        transition={
-          animate
-            ? {
-                opacity: { duration: 1.0, delay: 0.12, ease: 'easeOut' },
-                scale: { duration: 1.2, delay: 0.12, ease: [0.16, 1, 0.3, 1] },
-                rotate: { duration: 7.4, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
-              }
-            : undefined
-        }
+        style={{ transformOrigin: '96px 206px' }}
+        animate={animate ? { rotate: [1.5, -1.5, 1.5] } : undefined}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
       >
-        <path
-          d="M178 210 C166 290, 152 385, 146 495"
-          stroke="url(#stemGrad)"
-          strokeWidth="8.5"
-          strokeLinecap="round"
-        />
-        <g transform="translate(96, 86)">
+        <g transform="translate(96, 202) scale(0.84)">
+          <ellipse cx="0" cy="-28" rx="30" ry="22" fill="url(#bqRoseOuter)" />
+          <ellipse cx="28" cy="-4" rx="27" ry="22" fill="url(#bqRoseOuter)" transform="rotate(35)" />
+          <ellipse cx="10" cy="26" rx="29" ry="21" fill="url(#bqRoseOuter)" transform="rotate(-20)" />
+          <ellipse cx="-24" cy="18" rx="28" ry="21" fill="url(#bqRoseOuter)" transform="rotate(22)" />
+          <ellipse cx="-28" cy="-12" rx="25" ry="20" fill="url(#bqRoseOuter)" transform="rotate(-35)" />
+          <circle cx="0" cy="0" r="18" fill="url(#bqRoseMid)" />
           <path
-            d="M52 24 C22 44, 24 102, 72 142 C85 152, 95 144, 102 128 C122 86, 146 56, 198 54 C162 42, 140 16, 102 10 C78 6, 62 16, 52 24 Z"
-            fill="url(#lilyInnerA)"
-          />
-          <path
-            d="M50 26 C26 62, 46 118, 82 144 C92 148, 104 134, 118 106 C136 70, 166 58, 198 54 C164 56, 142 36, 118 22 C90 7, 64 12, 50 26 Z"
-            fill="url(#lilyOuterB)"
-          />
-          <path
-            d="M48 28 C64 10, 94 10, 120 24 C144 37, 166 52, 196 54"
-            stroke="url(#lilyRimHighlight)"
-            strokeWidth="2.5"
+            d="M-11 -2 C-9 -14, 10 -15, 12 0 C10 10, -6 11, -7 1"
+            stroke="#FAD8E2"
+            strokeWidth="1.6"
             strokeLinecap="round"
+            opacity="0.65"
           />
-          <path
-            d="M84 104 C82 82, 85 62, 92 44"
-            stroke="url(#spadixGrad)"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
+          <circle cx="0" cy="0" r="3" fill="#F5E5BD" />
         </g>
       </motion.g>
 
-      {/* Stem & Bloom 3 (Lower Right graceful bloom) */}
+      {/* Right Companion Rose */}
       <motion.g
-        style={{ transformOrigin: '155px 495px' }}
-        initial={animate ? { opacity: 0, scale: 0.9, rotate: 3 } : undefined}
-        animate={
-          animate
-            ? {
-                opacity: 1,
-                scale: 1,
-                rotate: [-1.2, 2.0, -1.2],
-              }
-            : undefined
-        }
-        transition={
-          animate
-            ? {
-                opacity: { duration: 1.0, delay: 0.24, ease: 'easeOut' },
-                scale: { duration: 1.2, delay: 0.24, ease: [0.16, 1, 0.3, 1] },
-                rotate: { duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 0.9 },
-              }
-            : undefined
-        }
+        style={{ transformOrigin: '226px 218px' }}
+        animate={animate ? { rotate: [-1.4, 1.6, -1.4] } : undefined}
+        transition={{ duration: 6.2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
       >
-        <path
-          d="M222 335 C195 395, 168 440, 155 495"
-          stroke="url(#stemGrad)"
-          strokeWidth="7.5"
-          strokeLinecap="round"
-        />
-        <g transform="translate(116, 224)">
+        <g transform="translate(226, 214) scale(0.8)">
+          <ellipse cx="0" cy="-28" rx="30" ry="22" fill="url(#bqRoseOuter)" />
+          <ellipse cx="28" cy="-4" rx="27" ry="22" fill="url(#bqRoseOuter)" transform="rotate(35)" />
+          <ellipse cx="10" cy="26" rx="29" ry="21" fill="url(#bqRoseOuter)" transform="rotate(-20)" />
+          <ellipse cx="-24" cy="18" rx="28" ry="21" fill="url(#bqRoseOuter)" transform="rotate(22)" />
+          <ellipse cx="-28" cy="-12" rx="25" ry="20" fill="url(#bqRoseOuter)" transform="rotate(-35)" />
+          <circle cx="0" cy="0" r="18" fill="url(#bqRoseMid)" />
           <path
-            d="M66 16 C28 32, 30 94, 88 128 C102 135, 112 126, 120 108 C134 76, 146 46, 134 22 C118 -2, 88 4, 66 16 Z"
-            fill="url(#lilyInnerA)"
-          />
-          <path
-            d="M62 18 C36 52, 56 106, 94 128 C106 132, 116 120, 124 96 C136 60, 152 44, 174 38 C144 40, 124 22, 104 12 C84 2, 70 8, 62 18 Z"
-            fill="url(#lilyOuterA)"
-          />
-          <path
-            d="M64 18 C80 4, 100 8, 120 20 C138 30, 154 38, 172 38"
-            stroke="url(#lilyRimHighlight)"
-            strokeWidth="2.2"
+            d="M-11 -2 C-9 -14, 10 -15, 12 0 C10 10, -6 11, -7 1"
+            stroke="#FAD8E2"
+            strokeWidth="1.6"
             strokeLinecap="round"
+            opacity="0.65"
           />
-          <path
-            d="M92 92 C92 72, 94 56, 98 42"
-            stroke="url(#spadixGrad)"
-            strokeWidth="5.5"
-            strokeLinecap="round"
-          />
+          <circle cx="0" cy="0" r="3" fill="#F5E5BD" />
         </g>
       </motion.g>
 
-      {/* Stem & Bloom 4 (Lower Left side bud) */}
-      <motion.g
-        style={{ transformOrigin: '124px 495px' }}
-        initial={animate ? { opacity: 0, scale: 0.92, rotate: -3 } : undefined}
-        animate={
-          animate
-            ? {
-                opacity: 1,
-                scale: 1,
-                rotate: [1.4, -1.8, 1.4],
-              }
-            : undefined
-        }
-        transition={
-          animate
-            ? {
-                opacity: { duration: 1.0, delay: 0.3, ease: 'easeOut' },
-                scale: { duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] },
-                rotate: { duration: 6.9, repeat: Infinity, ease: 'easeInOut', delay: 1.2 },
-              }
-            : undefined
-        }
-      >
-        <path
-          d="M36 270 C65 345, 98 410, 124 495"
-          stroke="url(#stemGrad)"
-          strokeWidth="7"
-          strokeLinecap="round"
-        />
-        <g transform="translate(-14, 196)">
-          <path
-            d="M28 16 C4 38, 12 92, 46 118 C54 122, 62 114, 66 96 C74 62, 70 28, 52 14 C40 6, 34 10, 28 16 Z"
-            fill="url(#lilyOuterB)"
-          />
-          <path
-            d="M28 16 C40 6, 56 14, 64 34"
-            stroke="url(#lilyRimHighlight)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </g>
-      </motion.g>
+      {/* Center Lower Accent Blossom + Gold Berries */}
+      <g transform="translate(158, 272) scale(0.68)">
+        <ellipse cx="0" cy="-24" rx="26" ry="20" fill="url(#bqRoseOuter)" />
+        <ellipse cx="24" cy="4" rx="24" ry="19" fill="url(#bqRoseOuter)" transform="rotate(35)" />
+        <ellipse cx="-20" cy="14" rx="25" ry="19" fill="url(#bqRoseOuter)" transform="rotate(-25)" />
+        <circle cx="0" cy="0" r="16" fill="url(#bqRoseCore)" />
+        <circle cx="0" cy="0" r="2.8" fill="#F5E5BD" />
+      </g>
 
-      {/* Cream Satin Ribbon Bow at Base with gentle tail flutter */}
-      <g transform="translate(82, 412)">
+      <circle cx="108" cy="120" r="4" fill="#F5E5BD" opacity="0.9" />
+      <circle cx="94" cy="136" r="2.6" fill="#DEC07C" opacity="0.85" />
+      <circle cx="236" cy="142" r="3.6" fill="#F5E5BD" opacity="0.9" />
+      <circle cx="248" cy="158" r="2.5" fill="#DEC07C" opacity="0.85" />
+
+      {/* Champagne Satin Ribbon Bow at Base */}
+      <g transform="translate(102, 368)">
         <motion.path
           d="M48 34 C32 58, 18 80, 12 98 L30 92 L42 104 C44 82, 50 58, 56 38 Z"
-          fill="url(#ribbonShadow)"
+          fill="url(#bqRibbonShadow)"
           style={{ transformOrigin: '52px 34px' }}
           animate={animate ? { rotate: [-2.5, 2.2, -2.5] } : undefined}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.path
           d="M66 34 C82 58, 96 80, 104 98 L86 92 L74 104 C70 82, 64 58, 60 38 Z"
-          fill="url(#ribbonShadow)"
+          fill="url(#bqRibbonShadow)"
           style={{ transformOrigin: '62px 34px' }}
           animate={animate ? { rotate: [2.2, -2.5, 2.2] } : undefined}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
         />
-        <path
-          d="M52 24 C24 2, -2 12, 4 32 C9 48, 32 42, 52 28 Z"
-          fill="url(#ribbonCream)"
-        />
-        <path
-          d="M48 25 C28 14, 10 20, 12 31"
-          stroke="#C2B197"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          opacity="0.65"
-        />
-        <path
-          d="M64 24 C92 2, 118 12, 112 32 C107 48, 84 42, 64 28 Z"
-          fill="url(#ribbonCream)"
-        />
-        <path
-          d="M68 25 C88 14, 106 20, 104 31"
-          stroke="#C2B197"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          opacity="0.65"
-        />
-        <rect
-          x="49"
-          y="16"
-          width="18"
-          height="20"
-          rx="6"
-          fill="url(#ribbonCream)"
-          stroke="#C6B59C"
-          strokeWidth="1"
-        />
+        <path d="M52 24 C24 2, -2 12, 4 32 C9 48, 32 42, 52 28 Z" fill="url(#bqRibbonCream)" />
+        <path d="M48 25 C28 14, 10 20, 12 31" stroke="#C2A77D" strokeWidth="1.5" strokeLinecap="round" opacity="0.65" />
+        <path d="M64 24 C92 2, 118 12, 112 32 C107 48, 84 42, 64 28 Z" fill="url(#bqRibbonCream)" />
+        <path d="M68 25 C88 14, 106 20, 104 31" stroke="#C2A77D" strokeWidth="1.5" strokeLinecap="round" opacity="0.65" />
+        <rect x="49" y="16" width="18" height="20" rx="6" fill="url(#bqRibbonCream)" stroke="#C6AC82" strokeWidth="1" />
       </g>
     </svg>
   );

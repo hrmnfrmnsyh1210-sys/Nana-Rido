@@ -1,45 +1,34 @@
 import React, { useEffect, useState } from 'react';
-import { MotionConfig, motion } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'motion/react';
 import {
-  ChevronDown,
+  Calendar,
+  Clock,
   Disc3,
-  LayoutTemplate,
   MailOpen,
-  Printer,
-  SlidersHorizontal,
-  Volume2,
+  MapPin,
+  Sparkles,
   VolumeX,
 } from 'lucide-react';
 import { BismillahCalligraphy } from './components/BismillahCalligraphy';
 import { CallaLilyBouquet } from './components/CallaLilyBouquet';
 import { CountdownStrip } from './components/CountdownStrip';
-import { CustomizerDrawer } from './components/CustomizerDrawer';
 import { FloatingPetals } from './components/FloatingPetals';
 import { FloralCornerGarland, FloralDivider } from './components/FloralGarland';
+import { FooterTwinFlorals, ScrollBottomFlorals } from './components/ScrollBottomFlorals';
+import { ScrollTwinButterflies } from './components/ScrollTwinButterflies';
 import { RsvpAndWishes } from './components/RsvpAndWishes';
 import { VenueMapDiagram } from './components/VenueMapDiagram';
 import {
   DEFAULT_INVITATION,
   INITIAL_WISHES,
-  InvitationData,
   WishEntry,
 } from './types/invitation';
 import { ambientPlayer } from './utils/ambientAudio';
 
-const STORAGE_KEY_INVITATION = 'undangan_digital_data_v1';
 const STORAGE_KEY_WISHES = 'undangan_digital_wishes_v1';
 
-type ViewMode = 'editorial' | 'card';
-
 export default function App() {
-  const [invitation, setInvitation] = useState<InvitationData>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY_INVITATION);
-      return saved ? { ...DEFAULT_INVITATION, ...JSON.parse(saved) } : DEFAULT_INVITATION;
-    } catch {
-      return DEFAULT_INVITATION;
-    }
-  });
+  const invitation = DEFAULT_INVITATION;
 
   const [wishes, setWishes] = useState<WishEntry[]>(() => {
     try {
@@ -51,10 +40,40 @@ export default function App() {
   });
 
   const [guestName, setGuestName] = useState<string>('');
-  const [viewMode, setViewMode] = useState<ViewMode>('editorial');
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
+  const [isCoverOpen, setIsCoverOpen] = useState<boolean>(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [petalsEnabled, setPetalsEnabled] = useState(true);
+  const [activeSection, setActiveSection] = useState<'mempelai' | 'acara' | 'denah' | 'rsvp'>('mempelai');
+
+  useEffect(() => {
+    if (!isCoverOpen) return;
+    const sectionIds: Array<'mempelai' | 'acara' | 'denah' | 'rsvp'> = [
+      'mempelai',
+      'acara',
+      'denah',
+      'rsvp',
+    ];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id as 'mempelai' | 'acara' | 'denah' | 'rsvp';
+            if (sectionIds.includes(id)) {
+              setActiveSection(id);
+            }
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [isCoverOpen]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -63,14 +82,6 @@ export default function App() {
       setGuestName(toParam.trim());
     }
   }, []);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_INVITATION, JSON.stringify(invitation));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [invitation]);
 
   useEffect(() => {
     try {
@@ -97,14 +108,12 @@ export default function App() {
   };
 
   const handleOpenInvitation = () => {
+    setIsCoverOpen(true);
     if (!isAudioPlaying) {
       const started = ambientPlayer.start();
       setIsAudioPlaying(started);
     }
-    const target = document.getElementById('mempelai');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleAddWish = (entry: Omit<WishEntry, 'id' | 'createdAt'>) => {
@@ -116,604 +125,657 @@ export default function App() {
     setWishes((prev) => [next, ...prev]);
   };
 
-  const handleResetInvitation = () => {
-    setInvitation(DEFAULT_INVITATION);
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
-
-  const navLinks = [
-    { href: '#sampul', label: 'Sampul' },
-    { href: '#mempelai', label: 'Mempelai' },
-    { href: '#acara', label: 'Waktu & Acara' },
-    { href: '#turut-mengundang', label: 'Turut Mengundang' },
-    { href: '#denah', label: 'Denah Lokasi' },
-    { href: '#rsvp', label: 'RSVP & Doa' },
-  ];
 
   const brideShort = invitation.brideName.split(',')[0].trim();
   const groomShort = invitation.groomName.split(',')[0].trim();
   const brideInitial = brideShort.charAt(0).toUpperCase() || 'N';
   const groomInitial = groomShort.charAt(0).toUpperCase() || 'A';
 
+  const { scrollYProgress } = useScroll();
+  const smoothScrollProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FCF4F6] text-[#3A0A14] relative">
-        {/* Ambient drifting floral petals */}
-        {viewMode === 'editorial' && <FloatingPetals active={petalsEnabled} />}
+      <div className="min-h-screen burgundy-velvet-bg text-[#2D0610] relative overflow-x-hidden">
+        {/* Ambient drifting burgundy petals & gold sparkles */}
+        <FloatingPetals active={petalsEnabled} />
 
-        {/* Mobile Top Navigation Bar (compact <= 56px) */}
-        <header className="lg:hidden sticky top-0 z-40 bg-[#2A060C] text-[#FCF4F6] border-b border-white/10 px-4 py-2.5 flex items-center justify-between gap-3">
-          <a
-            href="#sampul"
-            className="font-serif text-lg font-medium tracking-wide whitespace-nowrap shrink-0"
+        {/* Gold Silk Scroll Progress Thread */}
+        {isCoverOpen && (
+          <motion.div
+            style={{ scaleX: smoothScrollProgress }}
+            className="fixed top-0 inset-x-0 h-[2.5px] z-50 origin-left bg-gradient-to-r from-[#C8A054] via-[#F7E8C2] to-[#C8A054] pointer-events-none"
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Scroll-linked twin velvet rose clusters & twin gold butterflies */}
+        {isCoverOpen && (
+          <>
+            <ScrollBottomFlorals />
+            <ScrollTwinButterflies />
+          </>
+        )}
+
+        {/* Desktop Atmospheric Ambient Side Garland */}
+        {isCoverOpen && (
+          <div
+            className="hidden xl:block fixed top-0 right-4 w-56 opacity-45 pointer-events-none select-none z-0"
+            aria-hidden="true"
           >
-            {brideShort} &amp; {groomShort}
-          </a>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => setViewMode((m) => (m === 'editorial' ? 'card' : 'editorial'))}
-              className="px-2.5 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {viewMode === 'editorial' ? 'Mode Kartu' : 'Mode Digital'}
-            </button>
-            <button
-              type="button"
-              onClick={handleToggleAudio}
-              className="p-2 rounded-md bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-              aria-label={isAudioPlaying ? 'Matikan musik' : 'Putar musik'}
-              title={isAudioPlaying ? 'Matikan musik' : 'Putar musik'}
-            >
-              {isAudioPlaying ? (
-                <Disc3 className="w-4 h-4 animate-spin" style={{ animationDuration: '5s' }} />
-              ) : (
-                <VolumeX className="w-4 h-4" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsCustomizerOpen(true)}
-              className="p-2 rounded-md bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-              aria-label="Sesuaikan undangan"
-              title="Sesuaikan undangan"
-            >
-              <SlidersHorizontal className="w-4 h-4" />
-            </button>
+            <FloralCornerGarland className="w-full h-auto" />
           </div>
-        </header>
+        )}
 
-        {/* Desktop Left Fixed Oxblood Botanical Stage */}
-        <aside className="hidden lg:flex lg:flex-col lg:justify-between lg:fixed lg:inset-y-0 lg:left-0 lg:w-[320px] xl:w-[360px] bg-[#2A060C] text-[#FCF4F6] overflow-hidden select-none z-30">
-          <div className="relative z-10 p-8 space-y-6">
-            <div>
-              <p className="text-xs tracking-widest uppercase text-[#EED5DC]/70">
-                Walimatul Ursy
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-medium text-white leading-tight">
-                {brideShort} &amp; {groomShort}
-              </h2>
-              <p className="mt-1.5 text-xs text-[#EED5DC]/80 tabular-nums">
-                {invitation.dayName}, {invitation.dayNumber} {invitation.monthYear}
-              </p>
-            </div>
+        {/* Full-Screen Animated Cover Curtain (Sampul) */}
+        <AnimatePresence>
+          {!isCoverOpen && (
+            <motion.section
+              key="cover-curtain"
+              id="sampul"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ y: '-100%', opacity: 0 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-0 z-40 burgundy-velvet-bg text-[#FDF9F5] flex flex-col items-center justify-center px-4 py-6 overflow-y-auto"
+            >
+              {/* Soft Breathing Ambient Radial Glow */}
+              <motion.div
+                animate={{ scale: [1, 1.12, 1], opacity: [0.28, 0.48, 0.28] }}
+                transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-[#A31C3E]/35 blur-3xl"
+                aria-hidden="true"
+              />
 
-            {viewMode === 'editorial' && (
-              <nav aria-label="Navigasi Undangan" className="space-y-1.5">
-                {navLinks.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="block py-1 text-sm text-[#EED5DC]/85 hover:text-white hover:translate-x-1 transition-all whitespace-nowrap"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-            )}
+              {/* Twinkling Golden Starlight Motes */}
+              {[
+                { top: '16%', left: '16%', delay: 0 },
+                { top: '26%', right: '18%', delay: 1.1 },
+                { bottom: '22%', left: '14%', delay: 0.6 },
+                { bottom: '18%', right: '15%', delay: 1.7 },
+              ].map((dot, idx) => (
+                <motion.span
+                  key={idx}
+                  style={dot}
+                  animate={{ opacity: [0.15, 0.85, 0.15], scale: [0.8, 1.35, 0.8] }}
+                  transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut', delay: dot.delay }}
+                  className="pointer-events-none absolute w-1.5 h-1.5 rounded-full bg-[#F5E5BD] shadow-[0_0_8px_#F5E5BD]"
+                  aria-hidden="true"
+                />
+              ))}
 
-            {/* Utility Controls */}
-            <div className="pt-4 border-t border-white/15 space-y-2.5">
-              <button
-                type="button"
-                onClick={() =>
-                  setViewMode((prev) => (prev === 'editorial' ? 'card' : 'editorial'))
-                }
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-md transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <LayoutTemplate className="w-4 h-4" />
-                {viewMode === 'editorial' ? 'Tampilan Kartu (9:16)' : 'Tampilan Undangan Digital'}
-              </button>
-
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={handleToggleAudio}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium border border-white/20 hover:bg-white/10 text-[#FCF4F6] rounded-md transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  {isAudioPlaying ? (
-                    <>
-                      <Volume2 className="w-3.5 h-3.5" />
-                      Musik Aktif
-                    </>
-                  ) : (
-                    <>
-                      <VolumeX className="w-3.5 h-3.5" />
-                      Putar Musik
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setIsCustomizerOpen(true)}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium border border-white/20 hover:bg-white/10 text-[#FCF4F6] rounded-md transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
-                  Sesuaikan
-                </button>
-              </div>
-
-              {viewMode === 'editorial' && (
-                <button
-                  type="button"
-                  onClick={() => setPetalsEnabled((p) => !p)}
-                  className="w-full text-center py-1 text-[11px] text-[#EED5DC]/70 hover:text-white transition-colors cursor-pointer"
-                >
-                  {petalsEnabled ? 'Sembunyikan Kelopak Melayang' : 'Tampilkan Kelopak Melayang'}
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Animated Calla Lily Bouquet anchored at bottom-left */}
-          <div className="relative z-0 mt-auto pointer-events-none -mb-3 -ml-3 pr-6">
-            <CallaLilyBouquet className="w-full max-w-[290px] h-auto" animate />
-          </div>
-        </aside>
-
-        {/* Main Content Area */}
-        <main className="lg:pl-[320px] xl:pl-[360px] relative">
-          {viewMode === 'card' ? (
-            /* Exact 9:16 Portrait Card Mode */
-            <div className="min-h-screen py-8 px-4 sm:px-8 flex flex-col items-center justify-center bg-[#F3E4E8]">
-              <div className="mb-4 flex items-center justify-between w-full max-w-[600px]">
-                <p className="text-xs text-[#5B0E33]/80">
-                  Pratinjau Kartu Undangan (Proporsi Referensi)
-                </p>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#3A0A14] text-white rounded-md hover:bg-[#5B0E33] transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <Printer className="w-3.5 h-3.5" />
-                  Cetak / Simpan PDF
-                </button>
-              </div>
-
-              <div className="w-full max-w-[600px] bg-[#FCF4F6] shadow-2xl border border-[#5B0E33]/15 overflow-hidden grid grid-cols-12">
-                <div className="col-span-3 bg-[#2A060C] relative flex flex-col justify-end overflow-hidden">
-                  <div className="w-[135%] -ml-3 -mb-2 pointer-events-none">
-                    <CallaLilyBouquet className="w-full h-auto" animate />
-                  </div>
-                </div>
-
-                <div className="col-span-9 px-4 sm:px-7 py-6 sm:py-8 text-center flex flex-col justify-between space-y-4">
-                  <div className="flex justify-center text-[#5B0E33]">
-                    <BismillahCalligraphy className="w-44 sm:w-52 h-auto" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <h1 className="font-serif text-lg sm:text-2xl text-[#5B0E33] font-medium leading-tight">
-                      Assalamualaikum Warahmatullahi Wabarakatuh
-                    </h1>
-                    <p className="font-serif text-xs sm:text-sm text-[#5B0E33]/90 leading-snug max-w-sm mx-auto">
-                      Maha suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah perkenankan kami menikahkan putra putri kami:
-                    </p>
-                  </div>
-
-                  <div className="space-y-1.5 py-1">
-                    <div>
-                      <p className="font-serif text-2xl sm:text-3xl text-[#5B0E33] font-medium leading-tight">
-                        {invitation.brideName}
-                      </p>
-                      <p className="font-serif text-[11px] sm:text-xs text-[#5B0E33]/85">
-                        {invitation.brideParents}
-                      </p>
-                    </div>
-                    <p className="font-serif italic text-xl sm:text-2xl text-[#5B0E33]">&amp;</p>
-                    <div>
-                      <p className="font-serif text-2xl sm:text-3xl text-[#5B0E33] font-medium leading-tight">
-                        {invitation.groomName}
-                      </p>
-                      <p className="font-serif text-[11px] sm:text-xs text-[#5B0E33]/85">
-                        {invitation.groomParents}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-serif text-xs sm:text-sm text-[#5B0E33]">
-                      Yang insya allah akan dilaksanakan
-                    </p>
-
-                    <div className="grid grid-cols-3 items-center gap-2">
-                      <div>
-                        <p className="font-serif text-sm sm:text-base font-medium text-[#5B0E33]">
-                          Akad Nikah
-                        </p>
-                        <p className="font-serif text-[10px] sm:text-xs text-[#5B0E33]/90">
-                          {invitation.akadTime}
-                        </p>
-                      </div>
-
-                      <div className="bg-[#2A060C] text-white rounded-2xl py-2.5 px-2 mx-auto w-full max-w-[108px]">
-                        <p className="font-serif text-xs">{invitation.dayName}</p>
-                        <p className="font-serif text-2xl sm:text-3xl font-semibold leading-none my-0.5 tabular-nums">
-                          {invitation.dayNumber}
-                        </p>
-                        <p className="font-serif text-[11px] sm:text-xs">{invitation.monthYear}</p>
-                      </div>
-
-                      <div>
-                        <p className="font-serif text-sm sm:text-base font-medium text-[#5B0E33]">
-                          Resepsi
-                        </p>
-                        <p className="font-serif text-[10px] sm:text-xs text-[#5B0E33]/90">
-                          {invitation.resepsiTime}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="font-serif text-xs sm:text-sm text-[#5B0E33]">
-                      <p>{invitation.venueLabel}</p>
-                      <p className="font-medium">{invitation.venueAddress}</p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="font-serif text-xs sm:text-sm text-[#5B0E33]/90">
-                      Atas kehadiran dan do&apos;a restunya kami ucapkan
-                    </p>
-                    <p className="font-serif text-base sm:text-xl text-[#5B0E33] font-medium">
-                      Waalaikumsalam Warahmatullahi Wabarakatuh
-                    </p>
-                  </div>
-
-                  <div className="pt-1">
-                    <p className="font-serif text-xs sm:text-sm text-[#5B0E33] mb-1.5">
-                      Turut Mengundang :
-                    </p>
-                    <div className="grid grid-cols-2 gap-2 text-left font-serif text-[11px] sm:text-xs text-[#5B0E33]">
-                      <ul className="space-y-0.5 list-disc list-inside">
-                        {invitation.turutMengundangLeft.map((person, idx) => (
-                          <li key={idx}>{person}</li>
-                        ))}
-                      </ul>
-                      <ul className="space-y-0.5 list-disc list-inside">
-                        {invitation.turutMengundangRight.map((person, idx) => (
-                          <li key={idx}>{person}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="pt-2">
-                    <VenueMapDiagram
-                      address={invitation.venueAddress}
-                      mapsUrl={invitation.mapsUrl}
-                      compact
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Interactive Digital Wedding Invitation Experience */
-            <div className="relative overflow-hidden">
               {/* Top-Right Cascading Calla Lily Garland */}
-              <div className="pointer-events-none absolute top-0 right-0 z-10">
-                <FloralCornerGarland className="w-40 sm:w-56 md:w-64 h-auto" />
+              <div className="pointer-events-none absolute top-0 right-0 opacity-85">
+                <FloralCornerGarland className="w-36 sm:w-48 h-auto" />
               </div>
 
-              {/* Cover / Sampul Undangan Digital */}
-              <section
-                id="sampul"
-                className="min-h-[86vh] flex flex-col items-center justify-center px-5 sm:px-10 py-12 relative"
+              {/* Bottom-Left Calla Lily Bouquet */}
+              <div className="pointer-events-none absolute -bottom-4 -left-4 w-36 sm:w-48 opacity-65">
+                <CallaLilyBouquet className="w-full h-auto" animate />
+              </div>
+
+              {/* Arch Frame Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 w-full max-w-[400px] mx-auto rounded-t-[160px] rounded-b-[36px] bg-gradient-to-b from-[#4F0B1D]/90 via-[#380713]/95 to-[#24040C]/95 border border-[#C8A054]/55 px-6 pt-12 pb-8 text-center shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-xs"
               >
-                <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                  className="w-full max-w-lg mx-auto text-center relative bg-white/55 border border-[#5B0E33]/18 rounded-t-[160px] rounded-b-3xl px-6 sm:px-10 pt-14 pb-10 shadow-sm"
-                >
-                  {/* Inner Arch Hairline */}
-                  <div
-                    className="pointer-events-none absolute inset-3 rounded-t-[150px] rounded-b-2xl border border-[#5B0E33]/12"
-                    aria-hidden="true"
-                  />
+                {/* Inner Gold Arch Hairline */}
+                <div
+                  className="pointer-events-none absolute inset-3 rounded-t-[150px] rounded-b-[26px] border border-[#C8A054]/25"
+                  aria-hidden="true"
+                />
 
-                  <div className="relative z-10 space-y-5">
-                    <p className="text-xs tracking-[0.22em] uppercase text-[#5B0E33]/75">
-                      Undangan Pernikahan
-                    </p>
+                <div className="relative z-10 space-y-5">
+                  <motion.p
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2, duration: 0.6 }}
+                    className="text-[11px] tracking-[0.28em] uppercase text-[#DEC07C]"
+                  >
+                    Walimatul Ursy
+                  </motion.p>
 
-                    {/* Floral Monogram Crest */}
-                    <motion.div
-                      initial={{ scale: 0.88, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                      className="w-24 h-24 mx-auto rounded-full bg-[#2A060C] text-[#FCF4F6] flex items-center justify-center shadow-md"
+                  {/* Animated Gold Wax-Seal Monogram Crest with Orbital Filigree Ring */}
+                  <div className="relative w-28 h-28 mx-auto flex items-center justify-center">
+                    <motion.svg
+                      viewBox="0 0 120 120"
+                      className="absolute inset-0 w-full h-full pointer-events-none"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+                      aria-hidden="true"
                     >
-                      <span className="font-serif text-2xl tracking-wider">
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="54"
+                        fill="none"
+                        stroke="#DEC07C"
+                        strokeWidth="1"
+                        strokeDasharray="3 5"
+                        opacity="0.6"
+                      />
+                      <circle cx="60" cy="6" r="2.2" fill="#F5E5BD" opacity="0.85" />
+                      <circle cx="60" cy="114" r="2.2" fill="#F5E5BD" opacity="0.85" />
+                    </motion.svg>
+                    <motion.div
+                      animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.72, 0.35] }}
+                      transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+                      className="absolute inset-2 rounded-full border border-[#DEC07C]/45"
+                      aria-hidden="true"
+                    />
+                    <motion.div
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: 0.25, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                      className="foil-sheen w-20 h-20 rounded-full bg-gradient-to-br from-[#5E0E24] to-[#2B050F] border border-[#DEC07C]/75 flex items-center justify-center shadow-lg"
+                    >
+                      <span className="font-serif text-2xl font-semibold tracking-wider gold-foil-text">
                         {brideInitial} &amp; {groomInitial}
                       </span>
                     </motion.div>
-
-                    <div className="space-y-1.5">
-                      <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#3A0A14] leading-tight [text-wrap:balance]">
-                        {brideShort} &amp; {groomShort}
-                      </h1>
-                      <p className="font-serif text-lg text-[#5B0E33] tabular-nums">
-                        {invitation.dayName}, {invitation.dayNumber} {invitation.monthYear}
-                      </p>
-                    </div>
-
-                    {/* Guest Salutation Box */}
-                    <div className="pt-4 border-t border-[#5B0E33]/15 max-w-xs mx-auto">
-                      <p className="text-xs text-[#5B0E33]/75">
-                        Kepada Yth. Bapak/Ibu/Saudara/i
-                      </p>
-                      <p className="mt-1 font-serif text-xl font-semibold text-[#3A0A14]">
-                        {guestName || 'Tamu Undangan'}
-                      </p>
-                    </div>
-
-                    <div className="pt-2 flex flex-col items-center gap-3">
-                      <motion.button
-                        type="button"
-                        onClick={handleOpenInvitation}
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="inline-flex items-center gap-2.5 px-7 py-3 text-sm font-medium bg-[#2A060C] text-white rounded-md hover:bg-[#5B0E33] transition-colors shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
-                      >
-                        <MailOpen className="w-4 h-4" />
-                        Buka Undangan
-                      </motion.button>
-
-                      <motion.div
-                        animate={{ y: [0, 5, 0] }}
-                        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                        className="text-[#5B0E33]/55"
-                        aria-hidden="true"
-                      >
-                        <ChevronDown className="w-4 h-4" />
-                      </motion.div>
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Mobile Calla Lily Bouquet Anchor */}
-                <div className="lg:hidden mt-8 w-52 mx-auto pointer-events-none bg-[#2A060C] rounded-2xl px-4 pt-4 overflow-hidden shadow-md">
-                  <CallaLilyBouquet className="w-full h-auto -mb-2" animate />
-                </div>
-              </section>
-
-              {/* Main Scrolled Invitation Content */}
-              <div className="max-w-3xl mx-auto px-5 sm:px-10 pb-16 space-y-14 relative z-10">
-                <FloralDivider />
-
-                {/* Section 1: Bismillah, Salam & Mempelai */}
-                <motion.section
-                  id="mempelai"
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-center space-y-6 scroll-mt-14"
-                >
-                  <div className="flex justify-center text-[#5B0E33]">
-                    <BismillahCalligraphy className="w-60 sm:w-72 h-auto" />
-                  </div>
-
-                  <div className="space-y-3 max-w-xl mx-auto">
-                    <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#5B0E33] leading-tight [text-wrap:balance]">
-                      Assalamualaikum Warahmatullahi Wabarakatuh
-                    </h2>
-                    <p className="font-serif text-base sm:text-lg text-[#5B0E33]/90 leading-relaxed">
-                      Maha suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah perkenankan kami menikahkan putra putri kami:
-                    </p>
                   </div>
 
                   {/* Couple Names */}
-                  <div className="pt-4 space-y-4">
-                    <motion.div
-                      initial={{ opacity: 0, y: 12 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 0.6, delay: 0.08 }}
-                    >
-                      <p className="font-serif text-4xl sm:text-5xl font-medium text-[#5B0E33] leading-tight [text-wrap:balance]">
-                        {invitation.brideName}
-                      </p>
-                      <p className="mt-1.5 font-serif text-sm sm:text-base text-[#5B0E33]/85">
-                        {invitation.brideParents}
-                      </p>
-                    </motion.div>
-
-                    <div className="font-serif italic text-4xl sm:text-5xl text-[#5B0E33] leading-none py-1">
-                      &amp;
-                    </div>
-
-                    <motion.div
-                      initial={{ opacity: 0, y: 12 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 0.6, delay: 0.16 }}
-                    >
-                      <p className="font-serif text-4xl sm:text-5xl font-medium text-[#5B0E33] leading-tight [text-wrap:balance]">
-                        {invitation.groomName}
-                      </p>
-                      <p className="mt-1.5 font-serif text-sm sm:text-base text-[#5B0E33]/85">
-                        {invitation.groomParents}
-                      </p>
-                    </motion.div>
-                  </div>
-                </motion.section>
-
-                <FloralDivider />
-
-                {/* Section 2: Waktu & Tempat */}
-                <motion.section
-                  id="acara"
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-center space-y-8 scroll-mt-14"
-                >
-                  <p className="font-serif text-lg sm:text-xl text-[#5B0E33]">
-                    Yang insya allah akan dilaksanakan
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-6 max-w-xl mx-auto">
-                    <div className="space-y-1">
-                      <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#5B0E33]">
-                        Akad Nikah
-                      </h2>
-                      <p className="font-serif text-base text-[#5B0E33]/90 tabular-nums">
-                        {invitation.akadTime}
-                      </p>
-                    </div>
-
-                    <motion.div
-                      whileHover={{ scale: 1.03 }}
-                      transition={{ duration: 0.25 }}
-                      className="bg-[#2A060C] text-white rounded-3xl px-7 py-6 mx-auto w-44 shadow-lg"
-                    >
-                      <p className="font-serif text-lg text-[#EED5DC]">
-                        {invitation.dayName}
-                      </p>
-                      <p className="font-serif text-5xl font-semibold leading-none my-1 tabular-nums">
-                        {invitation.dayNumber}
-                      </p>
-                      <p className="font-serif text-lg text-[#EED5DC]">
-                        {invitation.monthYear}
-                      </p>
-                    </motion.div>
-
-                    <div className="space-y-1">
-                      <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#5B0E33]">
-                        Resepsi
-                      </h2>
-                      <p className="font-serif text-base text-[#5B0E33]/90 tabular-nums">
-                        {invitation.resepsiTime}
-                      </p>
-                    </div>
-                  </div>
-
-                  <CountdownStrip invitation={invitation} />
-
-                  <div className="space-y-6 max-w-xl mx-auto pt-2">
-                    <div className="font-serif text-lg sm:text-xl text-[#5B0E33] space-y-1">
-                      <p>{invitation.venueLabel}</p>
-                      <p className="font-semibold text-[#3A0A14]">
-                        {invitation.venueAddress}
-                      </p>
-                    </div>
-
-                    <div className="space-y-2 pt-2">
-                      <p className="font-serif text-base sm:text-lg text-[#5B0E33]/90">
-                        Atas kehadiran dan do&apos;a restunya kami ucapkan
-                      </p>
-                      <p className="font-serif text-2xl sm:text-3xl font-medium text-[#5B0E33] [text-wrap:balance]">
-                        Waalaikumsalam Warahmatullahi Wabarakatuh
-                      </p>
-                    </div>
-                  </div>
-                </motion.section>
-
-                <FloralDivider />
-
-                {/* Section 3: Turut Mengundang */}
-                <motion.section
-                  id="turut-mengundang"
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                  className="max-w-xl mx-auto scroll-mt-14"
-                >
-                  <h2 className="text-center font-serif text-2xl text-[#5B0E33] mb-6">
-                    Turut Mengundang :
-                  </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 font-serif text-lg text-[#5B0E33] px-4">
-                    <ul className="space-y-1.5 list-disc list-inside">
-                      {invitation.turutMengundangLeft.map((person, idx) => (
-                        <li key={idx}>{person}</li>
-                      ))}
-                    </ul>
-                    <ul className="space-y-1.5 list-disc list-inside">
-                      {invitation.turutMengundangRight.map((person, idx) => (
-                        <li key={idx}>{person}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.section>
-
-                <FloralDivider />
-
-                {/* Section 4: Scan Lokasi & Denah Map */}
-                <motion.section
-                  id="denah"
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                  className="scroll-mt-14"
-                >
-                  <div className="text-center mb-6">
-                    <h2 className="font-serif text-3xl text-[#5B0E33] font-medium">
-                      Denah &amp; Lokasi Acara
-                    </h2>
-                    <p className="mt-1 text-sm text-[#5B0E33]/80">
-                      Pindai QR code atau ketuk penanda pada denah untuk petunjuk arah
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.35, duration: 0.7 }}
+                    className="space-y-1.5"
+                  >
+                    <h1 className="font-serif text-4xl sm:text-[42px] font-semibold leading-tight gold-foil-text [text-wrap:balance]">
+                      {brideShort}
+                      <span className="block font-script text-3xl text-[#EBD399] font-normal my-0.5">
+                        &amp;
+                      </span>
+                      {groomShort}
+                    </h1>
+                    <p className="pt-1 font-serif text-base text-[#F3E1B6]/90 tracking-wide tabular-nums">
+                      {invitation.dayName}, {invitation.dayNumber} {invitation.monthYear}
                     </p>
-                  </div>
-                  <VenueMapDiagram
-                    address={invitation.venueAddress}
-                    mapsUrl={invitation.mapsUrl}
-                  />
-                </motion.section>
+                  </motion.div>
 
-                {/* Section 5: RSVP & Guest Wishes */}
-                <RsvpAndWishes
-                  invitation={invitation}
-                  defaultGuestName={guestName}
-                  wishes={wishes}
-                  onAddWish={handleAddWish}
-                />
+                  {/* Guest Salutation Box */}
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5, duration: 0.6 }}
+                    className="py-3 px-4 rounded-2xl bg-[#24040C]/70 border border-[#C8A054]/30 max-w-xs mx-auto"
+                  >
+                    <p className="text-[11px] text-[#DEC07C]/80 tracking-wide">
+                      Kepada Yth. Bapak/Ibu/Saudara/i
+                    </p>
+                    <p className="mt-1 font-serif text-lg font-semibold text-white">
+                      {guestName || 'Tamu Undangan'}
+                    </p>
+                  </motion.div>
 
-                {/* Quiet Editorial Footer */}
-                <footer className="pt-10 pb-6 border-t border-[#5B0E33]/15 text-center space-y-2">
-                  <p className="font-serif text-xl text-[#5B0E33]">
-                    {invitation.brideName} &amp; {invitation.groomName}
-                  </p>
-                  <p className="text-xs text-[#5B0E33]/65">
-                    {invitation.dayName}, {invitation.dayNumber} {invitation.monthYear} · {invitation.venueAddress}
-                  </p>
-                </footer>
-              </div>
-            </div>
+                  {/* Open Invitation CTA */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.65, duration: 0.6 }}
+                    className="pt-1 flex flex-col items-center gap-2.5"
+                  >
+                    <motion.button
+                      type="button"
+                      onClick={handleOpenInvitation}
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.96 }}
+                      className="btn-shimmer inline-flex items-center justify-center gap-2.5 px-7 py-3 min-h-[46px] text-sm font-semibold bg-gradient-to-r from-[#EBD399] via-[#D4AF6A] to-[#C8A054] text-[#24040C] rounded-full shadow-[0_10px_28px_rgba(200,160,84,0.35)] cursor-pointer whitespace-nowrap"
+                    >
+                      <MailOpen className="w-4 h-4" />
+                      Buka Undangan
+                    </motion.button>
+                  </motion.div>
+                </div>
+              </motion.div>
+            </motion.section>
           )}
-        </main>
+        </AnimatePresence>
 
-        <CustomizerDrawer
-          isOpen={isCustomizerOpen}
-          onClose={() => setIsCustomizerOpen(false)}
-          invitation={invitation}
-          onUpdate={setInvitation}
-          onReset={handleResetInvitation}
-        />
+        {/* Main Content */}
+        {isCoverOpen && (
+          /* Mobile-First Luxury Burgundy Editorial Experience */
+          <main className="relative z-10 w-full max-w-[520px] mx-auto px-3 sm:px-5 pt-4 pb-28 space-y-6">
+            {/* Compact Sticky Floating Top Bar */}
+            <motion.header
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="sticky top-3 z-30 flex items-center justify-between gap-2 px-4 py-2.5 rounded-full bg-[#24040C]/85 border border-[#C8A054]/40 text-[#FDF9F5] backdrop-blur-md shadow-lg"
+            >
+              <button
+                type="button"
+                onClick={() => setIsCoverOpen(false)}
+                className="flex items-center gap-2 text-left cursor-pointer group"
+                title="Lihat Sampul Undangan"
+              >
+                <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#5B0D22] to-[#2B050F] border border-[#C8A054]/70 flex items-center justify-center font-serif text-xs font-semibold text-[#F5E5BD]">
+                  {brideInitial}&amp;{groomInitial}
+                </span>
+                <span className="font-serif text-base font-medium tracking-wide text-[#F5E5BD] group-hover:text-white transition-colors whitespace-nowrap">
+                  {brideShort} &amp; {groomShort}
+                </span>
+              </button>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setPetalsEnabled((p) => !p)}
+                  className={`p-2 rounded-full border transition-colors cursor-pointer ${
+                    petalsEnabled
+                      ? 'bg-[#5B0D22]/70 border-[#C8A054]/50 text-[#F3E1B6]'
+                      : 'bg-white/5 border-white/15 text-white/60'
+                  }`}
+                  aria-label={petalsEnabled ? 'Sembunyikan kelopak' : 'Tampilkan kelopak'}
+                  title={petalsEnabled ? 'Sembunyikan kelopak' : 'Tampilkan kelopak'}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </motion.header>
+
+            {/* Section 1: Silk-Ivory Arch Card — Bismillah, Salam & Mempelai */}
+            <motion.section
+              id="mempelai"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="relative overflow-hidden silk-ivory-card rounded-t-[140px] sm:rounded-t-[170px] rounded-b-3xl border border-[#C8A054]/55 px-5 sm:px-8 pt-14 pb-10 text-center shadow-[0_20px_50px_rgba(0,0,0,0.45)] scroll-mt-20"
+            >
+              {/* Inner Gold Arch Hairline */}
+              <div
+                className="pointer-events-none absolute inset-3 rounded-t-[130px] sm:rounded-t-[160px] rounded-b-2xl border border-[#C8A054]/30"
+                aria-hidden="true"
+              />
+
+              {/* Top-Right Cascading Garland */}
+              <div className="pointer-events-none absolute top-0 right-0 opacity-85">
+                <FloralCornerGarland className="w-32 sm:w-40 h-auto" />
+              </div>
+
+              <div className="relative z-10 space-y-6">
+                <div className="flex justify-center text-[#5B0D22]">
+                  <BismillahCalligraphy className="w-56 sm:w-64 h-auto" />
+                </div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.65, delay: 0.1 }}
+                  className="space-y-2.5"
+                >
+                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#3D0814] leading-snug [text-wrap:balance]">
+                    Assalamualaikum Warahmatullahi Wabarakatuh
+                  </h2>
+                  <p className="font-serif text-sm sm:text-base text-[#5A1A29]/90 leading-relaxed max-w-sm mx-auto">
+                    Maha suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah perkenankan kami menikahkan putra putri kami:
+                  </p>
+                </motion.div>
+
+                <FloralDivider />
+
+                {/* Bride & Groom Cards */}
+                <div className="space-y-4 pt-1">
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -2 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.65 }}
+                    className="p-4 sm:p-5 rounded-2xl bg-[#FFFDF9]/85 border border-[#C8A054]/40 shadow-2xs"
+                  >
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-[#9E7834] font-medium mb-1">
+                      Mempelai Wanita
+                    </p>
+                    <p className="font-serif text-3xl sm:text-4xl font-semibold text-[#3D0814] leading-tight [text-wrap:balance]">
+                      {invitation.brideName}
+                    </p>
+                    <p className="mt-1.5 font-serif text-sm text-[#5A1A29]/85">
+                      {invitation.brideParents}
+                    </p>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ scale: 0.75, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.55 }}
+                    className="flex items-center justify-center gap-3 py-0.5 select-none"
+                  >
+                    <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#C8A054]/70" />
+                    <motion.span
+                      animate={{ y: [-2, 2, -2] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                      className="font-script text-4xl text-[#9E7834] leading-none"
+                    >
+                      &amp;
+                    </motion.span>
+                    <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#C8A054]/70" />
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -2 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.65, delay: 0.1 }}
+                    className="p-4 sm:p-5 rounded-2xl bg-[#FFFDF9]/85 border border-[#C8A054]/40 shadow-2xs"
+                  >
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-[#9E7834] font-medium mb-1">
+                      Mempelai Pria
+                    </p>
+                    <p className="font-serif text-3xl sm:text-4xl font-semibold text-[#3D0814] leading-tight [text-wrap:balance]">
+                      {invitation.groomName}
+                    </p>
+                    <p className="mt-1.5 font-serif text-sm text-[#5A1A29]/85">
+                      {invitation.groomParents}
+                    </p>
+                  </motion.div>
+                </div>
+              </div>
+            </motion.section>
+
+            {/* Section 2: Luxury Burgundy & Ivory — Waktu & Acara */}
+            <motion.section
+              id="acara"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="silk-ivory-card rounded-3xl border border-[#C8A054]/55 px-5 sm:px-8 py-9 text-center space-y-7 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scroll-mt-20"
+            >
+              <div className="space-y-1">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#9E7834] font-medium">
+                  Save The Date
+                </p>
+                <p className="font-serif text-lg sm:text-xl text-[#3D0814]">
+                  Yang insya allah akan dilaksanakan
+                </p>
+              </div>
+
+              {/* Date Monument Card with Foil Sheen */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                whileHover={{ y: -3, scale: 1.02 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                className="foil-sheen relative overflow-hidden mx-auto w-52 rounded-3xl bg-gradient-to-b from-[#5B0D22] via-[#3D0814] to-[#24040C] border border-[#C8A054]/65 px-6 py-5 text-white shadow-xl"
+              >
+                <div
+                  className="pointer-events-none absolute inset-1.5 rounded-[20px] border border-[#C8A054]/25"
+                  aria-hidden="true"
+                />
+                <p className="font-serif text-base tracking-wider uppercase text-[#DEC07C]">
+                  {invitation.dayName}
+                </p>
+                <p className="font-serif text-5xl font-semibold leading-none my-1.5 tabular-nums gold-foil-text">
+                  {invitation.dayNumber}
+                </p>
+                <p className="font-serif text-base text-[#F3E1B6]">
+                  {invitation.monthYear}
+                </p>
+              </motion.div>
+
+              {/* Akad & Resepsi Time Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <motion.div
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.55 }}
+                  className="p-4 rounded-2xl bg-[#FFFDF9] border border-[#C8A054]/40 space-y-1.5 shadow-2xs"
+                >
+                  <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F8EFE7] text-[#5B0D22] border border-[#C8A054]/35">
+                    <Clock className="w-4 h-4 text-[#9E7834]" />
+                  </div>
+                  <h3 className="font-serif text-2xl font-semibold text-[#3D0814]">
+                    Akad Nikah
+                  </h3>
+                  <p className="font-serif text-sm sm:text-base text-[#5A1A29] tabular-nums">
+                    {invitation.akadTime}
+                  </p>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: 12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.55, delay: 0.08 }}
+                  className="p-4 rounded-2xl bg-[#FFFDF9] border border-[#C8A054]/40 space-y-1.5 shadow-2xs"
+                >
+                  <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F8EFE7] text-[#5B0D22] border border-[#C8A054]/35">
+                    <Calendar className="w-4 h-4 text-[#9E7834]" />
+                  </div>
+                  <h3 className="font-serif text-2xl font-semibold text-[#3D0814]">
+                    Resepsi
+                  </h3>
+                  <p className="font-serif text-sm sm:text-base text-[#5A1A29] tabular-nums">
+                    {invitation.resepsiTime}
+                  </p>
+                </motion.div>
+              </div>
+
+              {/* Live Animated Countdown */}
+              <CountdownStrip invitation={invitation} />
+
+              <FloralDivider />
+
+              {/* Venue & Closing Salam */}
+              <div className="space-y-5 pt-1">
+                <div className="p-4 rounded-2xl bg-[#FAF2EA] border border-[#C8A054]/35 space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#9E7834] font-medium">
+                    <MapPin className="w-3.5 h-3.5" />
+                    Lokasi Acara
+                  </div>
+                  <p className="font-serif text-base sm:text-lg text-[#5A1A29]">
+                    {invitation.venueLabel}
+                  </p>
+                  <p className="font-serif text-lg sm:text-xl font-semibold text-[#3D0814]">
+                    {invitation.venueAddress}
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <p className="font-serif text-sm sm:text-base text-[#5A1A29]/90">
+                    Atas kehadiran dan do&apos;a restunya kami ucapkan
+                  </p>
+                  <p className="font-serif text-xl sm:text-2xl font-semibold text-[#3D0814] [text-wrap:balance]">
+                    Waalaikumsalam Warahmatullahi Wabarakatuh
+                  </p>
+                </div>
+              </div>
+            </motion.section>
+
+            {/* Section 3: Turut Mengundang */}
+            <motion.section
+              id="turut-mengundang"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="silk-ivory-card rounded-3xl border border-[#C8A054]/55 px-5 sm:px-8 py-8 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scroll-mt-20"
+            >
+              <div className="text-center mb-5">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#9E7834] font-medium">
+                  Keluarga Besar
+                </p>
+                <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#3D0814]">
+                  Turut Mengundang
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6 font-serif text-base sm:text-lg text-[#3D0814]">
+                <ul className="space-y-2 bg-[#FFFDF9] border border-[#C8A054]/30 rounded-2xl p-4">
+                  {invitation.turutMengundangLeft.map((person, idx) => (
+                    <motion.li
+                      key={idx}
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.4, delay: idx * 0.06 }}
+                      className="flex items-start gap-2.5"
+                    >
+                      <span className="mt-2 w-1.5 h-1.5 rotate-45 bg-[#C8A054] shrink-0" />
+                      <span>{person}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+                <ul className="space-y-2 bg-[#FFFDF9] border border-[#C8A054]/30 rounded-2xl p-4">
+                  {invitation.turutMengundangRight.map((person, idx) => (
+                    <motion.li
+                      key={idx}
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.4, delay: (idx + 2) * 0.06 }}
+                      className="flex items-start gap-2.5"
+                    >
+                      <span className="mt-2 w-1.5 h-1.5 rotate-45 bg-[#C8A054] shrink-0" />
+                      <span>{person}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            </motion.section>
+
+            {/* Section 4: Scan Lokasi & Denah Map */}
+            <motion.section
+              id="denah"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="silk-ivory-card rounded-3xl border border-[#C8A054]/55 px-5 sm:px-8 py-8 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scroll-mt-20"
+            >
+              <div className="text-center mb-6">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#9E7834] font-medium">
+                  Petunjuk Arah
+                </p>
+                <h2 className="mt-1 font-serif text-3xl text-[#3D0814] font-semibold">
+                  Denah &amp; Lokasi Acara
+                </h2>
+                <p className="mt-1 text-xs sm:text-sm text-[#5A1A29]/80">
+                  Pindai QR code atau ketuk penanda pada denah untuk petunjuk arah
+                </p>
+              </div>
+              <VenueMapDiagram
+                address={invitation.venueAddress}
+                mapsUrl={invitation.mapsUrl}
+              />
+            </motion.section>
+
+            {/* Section 5: RSVP & Guest Wishes */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="silk-ivory-card rounded-3xl border border-[#C8A054]/55 px-5 sm:px-8 py-8 shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
+            >
+              <RsvpAndWishes
+                invitation={invitation}
+                defaultGuestName={guestName}
+                wishes={wishes}
+                onAddWish={handleAddWish}
+              />
+            </motion.div>
+
+            {/* Velvet Burgundy Footer with Twin Blooming Side Florals */}
+            <footer className="relative pt-2 pb-8 text-center text-[#F5E5BD] overflow-hidden rounded-b-3xl">
+              <FooterTwinFlorals />
+              <div className="relative z-10 -mt-10 px-4 space-y-2.5">
+                <div className="w-12 h-12 mx-auto rounded-full bg-gradient-to-br from-[#5B0D22] to-[#24040C] border border-[#C8A054]/70 flex items-center justify-center shadow-md">
+                  <span className="font-serif text-sm font-semibold gold-foil-text">
+                    {brideInitial}&amp;{groomInitial}
+                  </span>
+                </div>
+                <p className="font-serif text-2xl font-semibold gold-foil-text">
+                  {invitation.brideName} &amp; {invitation.groomName}
+                </p>
+                <p className="text-xs text-[#DEC07C]/80">
+                  {invitation.dayName}, {invitation.dayNumber} {invitation.monthYear} · {invitation.venueAddress}
+                </p>
+              </div>
+            </footer>
+
+            {/* Floating Mobile-First Bottom Glassmorphic Navigation Dock */}
+            <motion.nav
+              aria-label="Navigasi Cepat Undangan"
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="fixed bottom-4 inset-x-0 z-30 flex justify-center px-3 pointer-events-none"
+            >
+              <div className="pointer-events-auto flex items-center gap-1 p-1.5 rounded-full bg-[#24040C]/90 border border-[#C8A054]/55 shadow-[0_12px_36px_rgba(0,0,0,0.6)] backdrop-blur-md">
+                {(
+                  [
+                    { id: 'mempelai', label: 'Mempelai' },
+                    { id: 'acara', label: 'Acara' },
+                    { id: 'denah', label: 'Lokasi' },
+                    { id: 'rsvp', label: 'RSVP' },
+                  ] as const
+                ).map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveSection(item.id);
+                        scrollToSection(item.id);
+                      }}
+                      className={`relative px-3 py-2 text-[11px] sm:text-xs font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
+                        isActive ? 'text-[#24040C]' : 'text-[#F5E5BD] hover:text-white'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="activeNavPill"
+                          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-[#EBD399] to-[#C8A054] shadow-xs"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10">{item.label}</span>
+                    </button>
+                  );
+                })}
+
+                <div className="w-px h-5 bg-[#C8A054]/30 mx-0.5" aria-hidden="true" />
+
+                <button
+                  type="button"
+                  onClick={handleToggleAudio}
+                  className="p-2 rounded-full bg-gradient-to-br from-[#5B0D22] to-[#3D0814] border border-[#C8A054]/60 text-[#F5E5BD] hover:brightness-110 transition-all cursor-pointer"
+                  aria-label={isAudioPlaying ? 'Matikan musik' : 'Putar musik'}
+                  title={isAudioPlaying ? 'Matikan musik' : 'Putar musik'}
+                >
+                  {isAudioPlaying ? (
+                    <Disc3 className="w-4 h-4 animate-spin" style={{ animationDuration: '4s' }} />
+                  ) : (
+                    <VolumeX className="w-4 h-4 opacity-80" />
+                  )}
+                </button>
+              </div>
+            </motion.nav>
+          </main>
+        )}
       </div>
     </MotionConfig>
   );
