@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import QRCode from 'qrcode';
 import { Copy, Check, ExternalLink, MapPin } from 'lucide-react';
@@ -71,7 +71,6 @@ export const VenueMapDiagram: React.FC<VenueMapDiagramProps> = ({
               aria-label="Denah lokasi acara di Jl. Raya Desa Kapur Gg. Amanah"
             >
               {/* Main Vertical Road: Jl. Raya Desa Kapur */}
-<<<<<<< HEAD
               <line x1="286" y1="8" x2="286" y2="108" stroke="#5B0D22" strokeWidth="3.5" />
               <line x1="298" y1="8" x2="298" y2="178" stroke="#5B0D22" strokeWidth="3.5" />
 
@@ -91,67 +90,6 @@ export const VenueMapDiagram: React.FC<VenueMapDiagramProps> = ({
               {/* Right Horizontal Branch: Jl. Pemda 2 */}
               <line x1="298" y1="178" x2="452" y2="178" stroke="#5B0D22" strokeWidth="3.5" />
               <line x1="298" y1="194" x2="452" y2="194" stroke="#5B0D22" strokeWidth="3.5" />
-=======
-              <motion.line
-                x1="286" y1="8" x2="286" y2="108" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, ease: 'easeOut' }}
-              />
-              <motion.line
-                x1="298" y1="8" x2="298" y2="178" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.85, ease: 'easeOut' }}
-              />
-
-              <motion.line
-                x1="286" y1="194" x2="286" y2="274" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-              />
-              <motion.line
-                x1="298" y1="194" x2="298" y2="274" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-              />
-
-              {/* Left Horizontal Branch 1: Komplek Mahkota Gading */}
-              <motion.line
-                x1="92" y1="108" x2="286" y2="108" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.65, delay: 0.2, ease: 'easeOut' }}
-              />
-              <motion.line
-                x1="92" y1="122" x2="286" y2="122" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.65, delay: 0.2, ease: 'easeOut' }}
-              />
-              <line x1="286" y1="122" x2="286" y2="152" stroke="#5B0D22" strokeWidth="3.5" />
-
-              {/* Left Horizontal Branch 2: Gg. Amanah */}
-              <motion.line
-                x1="92" y1="152" x2="286" y2="152" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.65, delay: 0.3, ease: 'easeOut' }}
-              />
-              <motion.line
-                x1="92" y1="166" x2="286" y2="166" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.65, delay: 0.3, ease: 'easeOut' }}
-              />
-              <line x1="286" y1="166" x2="286" y2="194" stroke="#5B0D22" strokeWidth="3.5" />
-
-              {/* Right Horizontal Branch: Jl. Pemda 2 */}
-              <motion.line
-                x1="298" y1="178" x2="452" y2="178" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6, delay: 0.25, ease: 'easeOut' }}
-              />
-              <motion.line
-                x1="298" y1="194" x2="452" y2="194" stroke="#5B0D22" strokeWidth="3.5"
-                initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6, delay: 0.25, ease: 'easeOut' }}
-              />
->>>>>>> 680160253e6b655d7e5eb69b9c2f8671eb06aeec
 
               {/* Road Labels */}
               <text
