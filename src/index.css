@@ -58,6 +58,7 @@
 }
 
 .burgundy-velvet-bg {
+<<<<<<< HEAD
   background-color: #24040C;
   background-image:
     radial-gradient(ellipse at 50% 15%, rgba(122, 21, 48, 0.55) 0%, transparent 65%),
@@ -78,6 +79,9 @@
 
 .font-pinyon {
   font-family: "Pinyon Script", "Great Vibes", cursive;
+=======
+  background: radial-gradient(circle at 50% 18%, #6D112A 0%, #440918 52%, #24040C 100%);
+>>>>>>> 680160253e6b655d7e5eb69b9c2f8671eb06aeec
 }
 
 .silk-ivory-card {
@@ -112,3 +116,26 @@
   animation: goldShimmer 3.6s ease-in-out infinite;
   pointer-events: none;
 }
+<<<<<<< HEAD
+=======
+
+.foil-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.foil-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(245, 229, 189, 0.14) 50%,
+    transparent 100%
+  );
+  animation: goldShimmer 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+>>>>>>> 680160253e6b655d7e5eb69b9c2f8671eb06aeec
