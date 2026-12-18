@@ -6,329 +6,242 @@ interface CallaLilyBouquetProps {
   animate?: boolean;
 }
 
+/**
+ * Dark Plum-Burgundy Calla Lily & Anthurium Bouquet with green stems
+ * and cream satin ribbon bow, inspired by the client's watercolor floral reference.
+ */
 export const CallaLilyBouquet: React.FC<CallaLilyBouquetProps> = ({
   className = 'w-full h-auto',
   animate = true,
 }) => {
   return (
     <svg
-      viewBox="0 0 320 520"
+      viewBox="0 0 320 500"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="lilyOuterA" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#B55D86" />
-          <stop offset="45%" stopColor="#6D1F45" />
-          <stop offset="100%" stopColor="#2F0718" />
+        {/* Dark Plum-Burgundy Calla Lily Spathe Gradients */}
+        <linearGradient id="clMainSpathe" x1="20%" y1="10%" x2="85%" y2="90%">
+          <stop offset="0%" stopColor="#1B0511" />
+          <stop offset="45%" stopColor="#4A112E" />
+          <stop offset="80%" stopColor="#7C2048" />
+          <stop offset="100%" stopColor="#3B0B21" />
         </linearGradient>
-        <linearGradient id="lilyInnerA" x1="20%" y1="0%" x2="80%" y2="100%">
-          <stop offset="0%" stopColor="#8E3862" />
-          <stop offset="55%" stopColor="#460B27" />
-          <stop offset="100%" stopColor="#1B030E" />
+        <linearGradient id="clTealSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#58A890" stopOpacity="0.45" />
+          <stop offset="50%" stopColor="#2F6E5D" stopOpacity="0.32" />
+          <stop offset="100%" stopColor="#1D3D35" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id="lilyOuterB" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#C47498" />
-          <stop offset="50%" stopColor="#77264D" />
-          <stop offset="100%" stopColor="#35081B" />
+        <linearGradient id="clWineFold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#9C2D5B" />
+          <stop offset="60%" stopColor="#5E1334" />
+          <stop offset="100%" stopColor="#260614" />
         </linearGradient>
-        <linearGradient id="lilyRimHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#EAD0DC" stopOpacity="0.95" />
-          <stop offset="65%" stopColor="#9B4A70" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#3E0922" stopOpacity="0" />
+        <linearGradient id="clAnthurium" x1="20%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%" stopColor="#8F2855" />
+          <stop offset="55%" stopColor="#5E1436" />
+          <stop offset="100%" stopColor="#30081B" />
         </linearGradient>
-        <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#4F6B28" />
-          <stop offset="45%" stopColor="#8AA84B" />
-          <stop offset="100%" stopColor="#3E571D" />
+        <linearGradient id="clSpadix" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#E6B2CC" />
+          <stop offset="55%" stopColor="#B85584" />
+          <stop offset="100%" stopColor="#702348" />
         </linearGradient>
-        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#7C9A42" />
-          <stop offset="100%" stopColor="#384F1A" />
+        <linearGradient id="clGreenStem" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#365E18" />
+          <stop offset="50%" stopColor="#6AA134" />
+          <stop offset="100%" stopColor="#2E5114" />
         </linearGradient>
-        <linearGradient id="spadixGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#F8EBC7" />
-          <stop offset="100%" stopColor="#C9A35E" />
+        <linearGradient id="clRibbonCream" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFDF9" />
+          <stop offset="55%" stopColor="#EFE5D2" />
+          <stop offset="100%" stopColor="#CBB896" />
         </linearGradient>
-        <linearGradient id="ribbonCream" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FDF9F2" />
-          <stop offset="55%" stopColor="#ECE1CE" />
-          <stop offset="100%" stopColor="#C9B99F" />
-        </linearGradient>
-        <linearGradient id="ribbonShadow" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D6C6AE" />
-          <stop offset="100%" stopColor="#9E8B70" />
+        <linearGradient id="clRibbonShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#D6C4A4" />
+          <stop offset="100%" stopColor="#9A8562" />
         </linearGradient>
       </defs>
 
-      {/* Subtle Botanical Leaves Behind Stems */}
+      {/* Botanical Green Stems */}
       <motion.g
-        style={{ transformOrigin: '140px 460px' }}
-        animate={animate ? { rotate: [-1.2, 1.4, -1.2] } : undefined}
+        style={{ transformOrigin: '160px 460px' }}
+        animate={animate ? { rotate: [-1.1, 1.3, -1.1] } : undefined}
         transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
       >
+        {/* Left Anthurium Stem */}
         <path
-          d="M126 420 C65 360, 42 290, 64 235 C92 275, 118 345, 134 420 Z"
-          fill="url(#leafGrad)"
-          opacity="0.72"
-        />
-        <path
-          d="M156 430 C212 375, 250 315, 244 260 C210 292, 178 355, 152 430 Z"
-          fill="url(#leafGrad)"
-          opacity="0.65"
-        />
-      </motion.g>
-
-      {/* Stem & Bloom 1 (Top Left - tall hero bloom) */}
-      <motion.g
-        style={{ transformOrigin: '134px 495px' }}
-        initial={animate ? { opacity: 0, scale: 0.92, rotate: -4 } : undefined}
-        animate={
-          animate
-            ? {
-                opacity: 1,
-                scale: 1,
-                rotate: [-1.6, 1.8, -1.6],
-              }
-            : undefined
-        }
-        transition={
-          animate
-            ? {
-                opacity: { duration: 0.9, ease: 'easeOut' },
-                scale: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
-                rotate: { duration: 6.5, repeat: Infinity, ease: 'easeInOut' },
-              }
-            : undefined
-        }
-      >
-        <path
-          d="M84 148 C96 250, 128 360, 134 495"
-          stroke="url(#stemGrad)"
-          strokeWidth="9"
+          d="M110 245 C122 315, 134 385, 146 476"
+          stroke="url(#clGreenStem)"
+          strokeWidth="5.5"
           strokeLinecap="round"
         />
-        <g transform="translate(8, 12)">
-          <path
-            d="M34 44 C10 66, 20 116, 62 152 C74 162, 85 156, 92 142 C110 105, 118 68, 98 42 C78 18, 48 26, 34 44 Z"
-            fill="url(#lilyInnerA)"
-          />
-          <path
-            d="M32 45 C14 78, 38 128, 72 152 C82 157, 90 150, 96 134 C118 82, 132 58, 145 50 C115 56, 96 36, 76 28 C58 21, 40 28, 32 45 Z"
-            fill="url(#lilyOuterA)"
-          />
-          <path
-            d="M34 44 C46 27, 68 25, 86 35 C106 46, 124 54, 142 50"
-            stroke="url(#lilyRimHighlight)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M74 114 C69 92, 65 74, 66 56"
-            stroke="url(#spadixGrad)"
-            strokeWidth="6.5"
-            strokeLinecap="round"
-          />
-        </g>
-      </motion.g>
-
-      {/* Stem & Bloom 2 (Center-Right Hero Bloom) */}
-      <motion.g
-        style={{ transformOrigin: '146px 495px' }}
-        initial={animate ? { opacity: 0, scale: 0.9, rotate: 4 } : undefined}
-        animate={
-          animate
-            ? {
-                opacity: 1,
-                scale: 1,
-                rotate: [1.5, -1.7, 1.5],
-              }
-            : undefined
-        }
-        transition={
-          animate
-            ? {
-                opacity: { duration: 1.0, delay: 0.12, ease: 'easeOut' },
-                scale: { duration: 1.2, delay: 0.12, ease: [0.16, 1, 0.3, 1] },
-                rotate: { duration: 7.4, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
-              }
-            : undefined
-        }
-      >
+        {/* Tall Center Main Calla Lily Stem */}
         <path
-          d="M178 210 C166 290, 152 385, 146 495"
-          stroke="url(#stemGrad)"
+          d="M168 232 C164 315, 158 395, 156 478"
+          stroke="url(#clGreenStem)"
           strokeWidth="8.5"
           strokeLinecap="round"
         />
-        <g transform="translate(96, 86)">
-          <path
-            d="M52 24 C22 44, 24 102, 72 142 C85 152, 95 144, 102 128 C122 86, 146 56, 198 54 C162 42, 140 16, 102 10 C78 6, 62 16, 52 24 Z"
-            fill="url(#lilyInnerA)"
-          />
-          <path
-            d="M50 26 C26 62, 46 118, 82 144 C92 148, 104 134, 118 106 C136 70, 166 58, 198 54 C164 56, 142 36, 118 22 C90 7, 64 12, 50 26 Z"
-            fill="url(#lilyOuterB)"
-          />
-          <path
-            d="M48 28 C64 10, 94 10, 120 24 C144 37, 166 52, 196 54"
-            stroke="url(#lilyRimHighlight)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M84 104 C82 82, 85 62, 92 44"
-            stroke="url(#spadixGrad)"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-        </g>
-      </motion.g>
-
-      {/* Stem & Bloom 3 (Lower Right graceful bloom) */}
-      <motion.g
-        style={{ transformOrigin: '155px 495px' }}
-        initial={animate ? { opacity: 0, scale: 0.9, rotate: 3 } : undefined}
-        animate={
-          animate
-            ? {
-                opacity: 1,
-                scale: 1,
-                rotate: [-1.2, 2.0, -1.2],
-              }
-            : undefined
-        }
-        transition={
-          animate
-            ? {
-                opacity: { duration: 1.0, delay: 0.24, ease: 'easeOut' },
-                scale: { duration: 1.2, delay: 0.24, ease: [0.16, 1, 0.3, 1] },
-                rotate: { duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 0.9 },
-              }
-            : undefined
-        }
-      >
+        {/* Right Secondary Calla Lily Stem */}
         <path
-          d="M222 335 C195 395, 168 440, 155 495"
-          stroke="url(#stemGrad)"
-          strokeWidth="7.5"
+          d="M196 292 C182 355, 168 415, 164 478"
+          stroke="url(#clGreenStem)"
+          strokeWidth="6"
           strokeLinecap="round"
         />
-        <g transform="translate(116, 224)">
-          <path
-            d="M66 16 C28 32, 30 94, 88 128 C102 135, 112 126, 120 108 C134 76, 146 46, 134 22 C118 -2, 88 4, 66 16 Z"
-            fill="url(#lilyInnerA)"
-          />
-          <path
-            d="M62 18 C36 52, 56 106, 94 128 C106 132, 116 120, 124 96 C136 60, 152 44, 174 38 C144 40, 124 22, 104 12 C84 2, 70 8, 62 18 Z"
-            fill="url(#lilyOuterA)"
-          />
-          <path
-            d="M64 18 C80 4, 100 8, 120 20 C138 30, 154 38, 172 38"
-            stroke="url(#lilyRimHighlight)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M92 92 C92 72, 94 56, 98 42"
-            stroke="url(#spadixGrad)"
-            strokeWidth="5.5"
-            strokeLinecap="round"
-          />
-        </g>
       </motion.g>
 
-      {/* Stem & Bloom 4 (Lower Left side bud) */}
+      {/* Secondary Smaller Calla Lily (Right) */}
       <motion.g
-        style={{ transformOrigin: '124px 495px' }}
-        initial={animate ? { opacity: 0, scale: 0.92, rotate: -3 } : undefined}
-        animate={
-          animate
-            ? {
-                opacity: 1,
-                scale: 1,
-                rotate: [1.4, -1.8, 1.4],
-              }
-            : undefined
-        }
-        transition={
-          animate
-            ? {
-                opacity: { duration: 1.0, delay: 0.3, ease: 'easeOut' },
-                scale: { duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] },
-                rotate: { duration: 6.9, repeat: Infinity, ease: 'easeInOut', delay: 1.2 },
-              }
-            : undefined
-        }
+        style={{ transformOrigin: '196px 292px' }}
+        animate={animate ? { rotate: [-1.4, 1.5, -1.4] } : undefined}
+        transition={{ duration: 6.4, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
       >
         <path
-          d="M36 270 C65 345, 98 410, 124 495"
-          stroke="url(#stemGrad)"
-          strokeWidth="7"
-          strokeLinecap="round"
+          d="M190 296 C174 268, 174 224, 198 196 C214 176, 240 168, 256 172 C240 184, 232 208, 224 238 C216 268, 204 288, 190 296 Z"
+          fill="url(#clMainSpathe)"
         />
-        <g transform="translate(-14, 196)">
-          <path
-            d="M28 16 C4 38, 12 92, 46 118 C54 122, 62 114, 66 96 C74 62, 70 28, 52 14 C40 6, 34 10, 28 16 Z"
-            fill="url(#lilyOuterB)"
-          />
-          <path
-            d="M28 16 C40 6, 56 14, 64 34"
-            stroke="url(#lilyRimHighlight)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </g>
+        {/* Iridescent teal sheen */}
+        <path
+          d="M194 260 C190 232, 202 204, 226 188 C216 212, 210 238, 198 268 Z"
+          fill="url(#clTealSheen)"
+        />
+        {/* Wine inner fold */}
+        <path
+          d="M190 296 C188 268, 198 238, 218 220 C216 248, 206 276, 190 296 Z"
+          fill="url(#clWineFold)"
+          opacity="0.85"
+        />
       </motion.g>
 
-      {/* Cream Satin Ribbon Bow at Base with gentle tail flutter */}
-      <g transform="translate(82, 412)">
-        <motion.path
-          d="M48 34 C32 58, 18 80, 12 98 L30 92 L42 104 C44 82, 50 58, 56 38 Z"
-          fill="url(#ribbonShadow)"
-          style={{ transformOrigin: '52px 34px' }}
-          animate={animate ? { rotate: [-2.5, 2.2, -2.5] } : undefined}
-          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.path
-          d="M66 34 C82 58, 96 80, 104 98 L86 92 L74 104 C70 82, 64 58, 60 38 Z"
-          fill="url(#ribbonShadow)"
-          style={{ transformOrigin: '62px 34px' }}
-          animate={animate ? { rotate: [2.2, -2.5, 2.2] } : undefined}
-          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-        />
+      {/* Hero Tall Dark Calla Lily (Center-Top) */}
+      <motion.g
+        style={{ transformOrigin: '168px 234px' }}
+        animate={animate ? { rotate: [-1.2, 1.2, -1.2], scale: [1, 1.015, 1] } : undefined}
+        transition={{ duration: 6.8, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        {/* Outer curved spathe */}
         <path
-          d="M52 24 C24 2, -2 12, 4 32 C9 48, 32 42, 52 28 Z"
-          fill="url(#ribbonCream)"
+          d="M164 238 C144 202, 114 156, 108 112 C102 68, 134 32, 182 22 C214 16, 246 28, 266 36 C244 42, 228 60, 224 92 C218 142, 202 198, 174 238 Z"
+          fill="url(#clMainSpathe)"
         />
+        {/* Iridescent green-teal watercolor highlight */}
         <path
-          d="M48 25 C28 14, 10 20, 12 31"
-          stroke="#C2B197"
-          strokeWidth="1.5"
+          d="M148 164 C138 118, 152 68, 196 42 C186 76, 182 120, 174 170 Z"
+          fill="url(#clTealSheen)"
+        />
+        {/* Deep wine-magenta inner trumpet fold */}
+        <path
+          d="M172 234 C162 194, 166 138, 198 92 C214 68, 228 58, 240 56 C230 88, 220 144, 182 234 Z"
+          fill="url(#clWineFold)"
+          opacity="0.92"
+        />
+        {/* Rim highlight */}
+        <path
+          d="M110 112 C108 70, 140 36, 186 26 C214 20, 244 30, 264 36"
+          stroke="#9E3C66"
+          strokeWidth="1.4"
           strokeLinecap="round"
           opacity="0.65"
         />
+        {/* Delicate cream-gold spadix peeking inside */}
         <path
-          d="M64 24 C92 2, 118 12, 112 32 C107 48, 84 42, 64 28 Z"
-          fill="url(#ribbonCream)"
-        />
-        <path
-          d="M68 25 C88 14, 106 20, 104 31"
-          stroke="#C2B197"
-          strokeWidth="1.5"
+          d="M172 192 C173 158, 178 130, 184 114"
+          stroke="#F5E5BD"
+          strokeWidth="4.2"
           strokeLinecap="round"
-          opacity="0.65"
+          opacity="0.72"
         />
+      </motion.g>
+
+      {/* Left Companion Burgundy Anthurium */}
+      <motion.g
+        style={{ transformOrigin: '110px 248px' }}
+        animate={animate ? { rotate: [1.4, -1.4, 1.4] } : undefined}
+        transition={{ duration: 7.2, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
+      >
+        {/* Heart-shaped spathe */}
+        <path
+          d="M112 252 C92 258, 66 242, 62 214 C58 188, 76 168, 92 152 C104 172, 126 178, 144 198 C158 214, 146 254, 112 252 Z"
+          fill="url(#clAnthurium)"
+        />
+        {/* Subtle Anthurium leaf veins */}
+        <path
+          d="M108 238 C98 218, 86 204, 72 198 M108 238 C116 220, 128 212, 140 212 M108 238 C100 226, 86 228, 72 232"
+          stroke="#A84270"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+          opacity="0.55"
+        />
+        {/* Anthurium Spadix */}
+        <path
+          d="M108 232 C104 212, 98 194, 92 182"
+          stroke="url(#clSpadix)"
+          strokeWidth="6.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M108 232 C104 212, 98 194, 92 182"
+          stroke="#F7D5E5"
+          strokeWidth="1.6"
+          strokeDasharray="1.5 3.5"
+          strokeLinecap="round"
+          opacity="0.8"
+        />
+      </motion.g>
+
+      {/* Cream / Ivory Satin Ribbon Bow at Base of Stems */}
+      <g transform="translate(154, 378)">
+        {/* Left & Right Flowing Ribbon Tails */}
+        <path
+          d="M-4 4 C-14 22, -18 42, -26 62 L-10 56 C-6 40, -2 22, 2 6 Z"
+          fill="url(#clRibbonShadow)"
+        />
+        <path
+          d="M6 4 C14 22, 22 42, 28 64 L12 58 C8 40, 4 22, 0 6 Z"
+          fill="url(#clRibbonCream)"
+        />
+        {/* Left Bow Loop */}
+        <path
+          d="M-2 -2 C-24 -22, -46 -12, -42 8 C-38 22, -16 14, -2 4 Z"
+          fill="url(#clRibbonCream)"
+          stroke="#C8B490"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M-6 0 C-22 -10, -34 -6, -34 5"
+          stroke="#C4AF8C"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          opacity="0.55"
+        />
+        {/* Right Bow Loop */}
+        <path
+          d="M2 -2 C24 -22, 46 -12, 42 8 C38 22, 16 14, 2 4 Z"
+          fill="url(#clRibbonCream)"
+          stroke="#C8B490"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M6 0 C22 -10, 34 -6, 34 5"
+          stroke="#C4AF8C"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          opacity="0.55"
+        />
+        {/* Center Satin Knot */}
         <rect
-          x="49"
-          y="16"
-          width="18"
-          height="20"
-          rx="6"
-          fill="url(#ribbonCream)"
-          stroke="#C6B59C"
+          x="-8"
+          y="-6"
+          width="16"
+          height="13"
+          rx="5"
+          fill="url(#clRibbonCream)"
+          stroke="#C5B08A"
           strokeWidth="1"
         />
       </g>

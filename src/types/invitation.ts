@@ -1,3 +1,9 @@
+export interface GiftAccount {
+  bankName: string;
+  accountNumber: string;
+  accountHolder: string;
+}
+
 export interface InvitationData {
   brideName: string;
   brideParents: string;
@@ -14,9 +20,7 @@ export interface InvitationData {
   mapsUrl: string;
   turutMengundangLeft: string[];
   turutMengundangRight: string[];
-  giftBankName: string;
-  giftAccountNumber: string;
-  giftAccountHolder: string;
+  giftAccounts: GiftAccount[];
 }
 
 export interface WishEntry {
@@ -53,9 +57,18 @@ export const DEFAULT_INVITATION: InvitationData = {
     'Bapak Mawardi/istri',
     'Bapak Sukur ismail/istri',
   ],
-  giftBankName: 'Bank Mandiri',
-  giftAccountNumber: '1460012345678',
-  giftAccountHolder: 'Nurjannah / Afrido Safrian',
+  giftAccounts: [
+    {
+      bankName: 'Bank Jago',
+      accountNumber: '107983511000',
+      accountHolder: 'Nurjannah',
+    },
+    {
+      bankName: 'Bank Mandiri',
+      accountNumber: '1460022788439',
+      accountHolder: 'AFRIDO SAFRIAN',
+    },
+  ],
 };
 
 export const INITIAL_WISHES: WishEntry[] = [

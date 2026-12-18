@@ -1,0 +1,21 @@
+PANDUAN PENGGANTIAN FOTO MEMPELAI & LOVE STORY
+=============================================
+
+Silakan ganti file foto berikut dengan foto asli mempelai,
+menggunakan NAMA FILE YANG SAMA persis:
+
+1. mempelai-wanita.jpg
+   -> Foto Mempelai Wanita (ditampilkan di bingkai Baroque oval kiri)
+
+2. mempelai-pria.jpg
+   -> Foto Mempelai Pria (ditampilkan di bingkai Baroque oval kanan)
+
+3. love-story-1.jpg
+   -> Foto Polaroid kiri pada bagian Love Story
+
+4. love-story-2.jpg
+   -> Foto Polaroid kanan pada bagian Love Story
+
+Catatan:
+- Pastikan format file tetap .jpg dengan nama persis seperti di atas.
+- Setelah mengganti file, cukup refresh halaman browser (npm run dev / npm run build).
