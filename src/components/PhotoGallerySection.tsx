@@ -31,7 +31,7 @@ const GALLERY_FILES = [
   'LETAKWISUDA-9 (1).JPG.jpeg',
 ];
 
-const INITIAL_VISIBLE_COUNT = 8;
+const INITIAL_VISIBLE_COUNT = 6;
 
 export const PhotoGallerySection: React.FC = () => {
   const [showAll, setShowAll] = useState(false);
@@ -58,10 +58,10 @@ export const PhotoGallerySection: React.FC = () => {
   return (
     <motion.section
       id="galeri"
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className="px-3 sm:px-6 py-8 space-y-6 scroll-mt-20 border-t border-[#C8A054]/25"
     >
       <div className="text-center space-y-1">
@@ -76,38 +76,24 @@ export const PhotoGallerySection: React.FC = () => {
         </p>
       </div>
 
-      {/* Editorial 2-Column Photo Grid */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4">
-        {visiblePhotos.map((file, idx) => {
-          const isWide = idx % 5 === 0;
-          return (
-            <motion.button
-              key={file}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: Math.min((idx % 6) * 0.05, 0.25) }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className={`group relative overflow-hidden rounded-2xl border border-[#C8A054]/45 bg-[#1C0308] shadow-[0_12px_28px_rgba(0,0,0,0.45)] cursor-pointer focus:outline-none ${
-                isWide ? 'col-span-2 aspect-[16/10]' : 'aspect-[4/5]'
-              }`}
-            >
-              <img
-                src={`/assets/photos/${encodeURIComponent(file)}`}
-                alt={`Foto Prewedding ${idx + 1}`}
-                loading="lazy"
-                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#24040C]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-hidden="true"
-              />
-            </motion.button>
-          );
-        })}
+      {/* Full Uncropped 2-Column Masonry Photo Grid */}
+      <div className="columns-2 gap-3 sm:gap-4 space-y-3 sm:space-y-4">
+        {visiblePhotos.map((file, idx) => (
+          <button
+            key={file}
+            type="button"
+            onClick={() => setActiveIndex(idx)}
+            className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-[#C8A054]/45 bg-[#1C0308] shadow-[0_10px_24px_rgba(0,0,0,0.45)] cursor-pointer focus:outline-none"
+          >
+            <img
+              src={`/assets/photos/${encodeURIComponent(file)}`}
+              alt={`Foto Prewedding ${idx + 1}`}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          </button>
+        ))}
       </div>
 
       {/* Show More / Less Toggle */}
@@ -163,7 +149,7 @@ export const PhotoGallerySection: React.FC = () => {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
               src={`/assets/photos/${encodeURIComponent(GALLERY_FILES[activeIndex])}`}
               alt={`Foto Prewedding ${activeIndex + 1}`}

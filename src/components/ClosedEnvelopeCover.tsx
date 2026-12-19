@@ -6,12 +6,11 @@ interface ClosedEnvelopeCoverProps {
   groomInitial: string;
   guestName: string;
   onOpen: () => void;
-  onCustomize: () => void;
 }
 
 /**
  * Screen 1 Cover: Maroon velvet draped curtain with glowing candles,
- * "We're GETTING MARRIED" + "N & A" initials, and an interactive closed
+ * "We're GETTING MARRIED" + "A & N" initials, and an interactive closed
  * cream envelope with lace-trimmed V-flap, maroon wax seal, and Calla Lilies.
  */
 export const ClosedEnvelopeCover: React.FC<ClosedEnvelopeCoverProps> = ({
@@ -19,7 +18,6 @@ export const ClosedEnvelopeCover: React.FC<ClosedEnvelopeCoverProps> = ({
   groomInitial,
   guestName,
   onOpen,
-  onCustomize,
 }) => {
   return (
     <div className="relative z-10 w-full max-w-[440px] mx-auto flex flex-col items-center text-center px-4 py-4">
@@ -175,14 +173,6 @@ export const ClosedEnvelopeCover: React.FC<ClosedEnvelopeCoverProps> = ({
             {guestName || 'Tamu Undangan'}
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={onCustomize}
-          className="text-[11px] text-[#DEC07C]/70 hover:text-[#F5E5BD] underline-offset-4 hover:underline transition-colors cursor-pointer"
-        >
-          Sesuaikan &amp; Kirim Link Tamu
-        </button>
       </motion.div>
     </div>
   );

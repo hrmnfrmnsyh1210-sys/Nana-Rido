@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'motion/react';
-import { Disc3, ExternalLink, SlidersHorizontal, Sparkles, VolumeX } from 'lucide-react';
+import { Disc3, ExternalLink, Sparkles, VolumeX } from 'lucide-react';
 import { BismillahCalligraphy } from './components/BismillahCalligraphy';
 import { ClosedEnvelopeCover } from './components/ClosedEnvelopeCover';
 import { CountdownStrip } from './components/CountdownStrip';
-import { CustomizerDrawer } from './components/CustomizerDrawer';
 import { FloatingPetals } from './components/FloatingPetals';
 import { LaceEnvelopeFrame, WhiteButterfly } from './components/LaceEnvelopeFrame';
 import { LoveStorySection } from './components/LoveStorySection';
@@ -21,32 +20,14 @@ import { VenueMapDiagram } from './components/VenueMapDiagram';
 import {
   DEFAULT_INVITATION,
   INITIAL_WISHES,
-  InvitationData,
   WishEntry,
 } from './types/invitation';
 import { ambientPlayer } from './utils/ambientAudio';
 
-const STORAGE_KEY_INVITATION = 'undangan_digital_data_v1';
 const STORAGE_KEY_WISHES = 'undangan_digital_wishes_v1';
 
 export default function App() {
-  const [invitation, setInvitation] = useState<InvitationData>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY_INVITATION);
-      if (!saved) return DEFAULT_INVITATION;
-      const parsed = JSON.parse(saved);
-      return {
-        ...DEFAULT_INVITATION,
-        ...parsed,
-        giftAccounts:
-          Array.isArray(parsed.giftAccounts) && parsed.giftAccounts.length > 0
-            ? parsed.giftAccounts
-            : DEFAULT_INVITATION.giftAccounts,
-      };
-    } catch {
-      return DEFAULT_INVITATION;
-    }
-  });
+  const invitation = DEFAULT_INVITATION;
 
   const [wishes, setWishes] = useState<WishEntry[]>(() => {
     try {
@@ -59,7 +40,6 @@ export default function App() {
 
   const [guestName, setGuestName] = useState<string>('');
   const [isCoverOpen, setIsCoverOpen] = useState<boolean>(false);
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [petalsEnabled, setPetalsEnabled] = useState(true);
   const [activeSection, setActiveSection] = useState<'mempelai' | 'acara' | 'denah' | 'rsvp'>('mempelai');
@@ -142,10 +122,6 @@ export default function App() {
       createdAt: new Date().toISOString(),
     };
     setWishes((prev) => [next, ...prev]);
-  };
-
-  const handleResetInvitation = () => {
-    setInvitation(DEFAULT_INVITATION);
   };
 
   const scrollToSection = (id: string) => {
@@ -237,7 +213,6 @@ export default function App() {
                 groomInitial={groomInitial}
                 guestName={guestName}
                 onOpen={handleOpenInvitation}
-                onCustomize={() => setIsCustomizerOpen(true)}
               />
             </motion.section>
           )}
@@ -281,15 +256,6 @@ export default function App() {
                   title={petalsEnabled ? 'Sembunyikan kelopak' : 'Tampilkan kelopak'}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsCustomizerOpen(true)}
-                  className="p-2 rounded-full bg-white/10 hover:bg-white/20 border border-[#C8A054]/35 text-[#F5E5BD] transition-colors cursor-pointer"
-                  aria-label="Sesuaikan undangan"
-                  title="Sesuaikan undangan"
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
                 </button>
               </div>
             </motion.header>
@@ -590,6 +556,20 @@ export default function App() {
                 <p className="text-xs text-[#DEC07C]/80">
                   {invitation.dayName}, {invitation.dayNumber} {invitation.monthYear} · {invitation.venueAddress}
                 </p>
+                <div className="pt-3 border-t border-[#C8A054]/20 max-w-xs mx-auto space-y-1">
+                  <p className="text-[11px] text-[#F5EFE6]/70">
+                    Dibuat oleh{' '}
+                    <span className="font-semibold text-[#F5E5BD]">Uneed Developer</span>
+                  </p>
+                  <a
+                    href="https://wa.me/6285705041136"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-[11px] text-[#DEC07C] hover:text-white underline underline-offset-4 transition-colors"
+                  >
+                    WhatsApp: 085705041136
+                  </a>
+                </div>
               </div>
             </footer>
 
@@ -639,13 +619,6 @@ export default function App() {
           </main>
         )}
 
-        <CustomizerDrawer
-          isOpen={isCustomizerOpen}
-          onClose={() => setIsCustomizerOpen(false)}
-          invitation={invitation}
-          onUpdate={setInvitation}
-          onReset={handleResetInvitation}
-        />
       </div>
     </MotionConfig>
   );
