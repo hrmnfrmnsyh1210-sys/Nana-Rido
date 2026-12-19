@@ -1,62 +1,42 @@
-// Gentle Web Audio API pentatonic chime loop for optional wedding ambience
-class AmbientChimePlayer {
-  private ctx: AudioContext | null = null;
-  private timer: number | null = null;
+// Background wedding music player using the bundled Love Story audio asset
+class AmbientMusicPlayer {
+  private audio: HTMLAudioElement | null = null;
   private isPlaying = false;
-  private step = 0;
 
-  // Warm D major pentatonic frequencies (Hz)
-  private notes = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 440.0, 369.99];
-
-  start(): boolean {
-    if (this.isPlaying) return true;
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return false;
-
-    if (!this.ctx) {
-      this.ctx = new AudioCtx();
+  private ensureAudio(): HTMLAudioElement | null {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') {
+      return null;
     }
-    if (this.ctx.state === 'suspended') {
-      void this.ctx.resume();
+    if (!this.audio) {
+      this.audio = new Audio('/assets/Love%20Story.mp3.mpeg');
+      this.audio.loop = true;
+      this.audio.preload = 'auto';
+      this.audio.volume = 0.65;
     }
-
-    this.isPlaying = true;
-    this.playNextNote();
-    this.timer = window.setInterval(() => {
-      this.playNextNote();
-    }, 1600);
-    return true;
+    return this.audio;
   }
 
-  private playNextNote() {
-    if (!this.ctx || !this.isPlaying) return;
-    const now = this.ctx.currentTime;
-    const freq = this.notes[this.step % this.notes.length];
-    this.step += 1;
+  start(): boolean {
+    const audio = this.ensureAudio();
+    if (!audio) return false;
+    if (this.isPlaying && !audio.paused) return true;
 
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.15);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
-
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + 1.6);
+    this.isPlaying = true;
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        this.isPlaying = false;
+      });
+    }
+    return true;
   }
 
   stop() {
     this.isPlaying = false;
-    if (this.timer !== null) {
-      window.clearInterval(this.timer);
-      this.timer = null;
+    if (this.audio) {
+      this.audio.pause();
     }
   }
 }
 
-export const ambientPlayer = new AmbientChimePlayer();
+export const ambientPlayer = new AmbientMusicPlayer();
