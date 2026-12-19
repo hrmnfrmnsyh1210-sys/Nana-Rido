@@ -192,8 +192,8 @@ export const LaceEnvelopeFrame: React.FC<LaceEnvelopeFrameProps> = ({
 
         {/* Delicate Cutout Cream Lace Oval Backdrop */}
         <div
-          className={`relative rounded-[999px] px-7 sm:px-10 ${
-            compact ? 'py-10 sm:py-12' : 'py-14 sm:py-16'
+          className={`relative rounded-[999px] px-12 sm:px-14 flex items-center justify-center ${
+            compact ? 'py-16 sm:py-20 min-h-[380px]' : 'py-20 sm:py-24 min-h-[460px] sm:min-h-[490px]'
           }`}
         >
           <svg

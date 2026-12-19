@@ -6,7 +6,6 @@ import { ClosedEnvelopeCover } from './components/ClosedEnvelopeCover';
 import { CountdownStrip } from './components/CountdownStrip';
 import { CustomizerDrawer } from './components/CustomizerDrawer';
 import { FloatingPetals } from './components/FloatingPetals';
-import { FloralCornerGarland } from './components/FloralGarland';
 import { LaceEnvelopeFrame, WhiteButterfly } from './components/LaceEnvelopeFrame';
 import { LoveStorySection } from './components/LoveStorySection';
 import { PhotoGallerySection } from './components/PhotoGallerySection';
@@ -223,10 +222,15 @@ export default function App() {
                 aria-hidden="true"
               />
 
-              {/* Top-Right Cascading Calla Lily Garland */}
-              <div className="pointer-events-none absolute top-0 right-0 opacity-80">
-                <FloralCornerGarland className="w-36 sm:w-48 h-auto" />
-              </div>
+              {/* Top-Right Maroon Lily Bloom (replaces SVG garland) */}
+              <motion.img
+                src="/assets/custom/lily-bloom.png"
+                alt=""
+                aria-hidden="true"
+                animate={{ rotate: [-12, -8, -12] }}
+                transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+                className="pointer-events-none absolute -top-6 -right-6 w-32 sm:w-40 h-auto opacity-95 drop-shadow-[0_12px_22px_rgba(0,0,0,0.55)] select-none"
+              />
 
               <ClosedEnvelopeCover
                 brideInitial={brideInitial}
@@ -292,11 +296,11 @@ export default function App() {
 
             {/* Intro Lace Envelope Medallion: QS. Ar-Rum 21 */}
             <LaceEnvelopeFrame trigger="inView">
-              <div className="space-y-4 px-2">
+              <div className="space-y-3 max-w-[225px] sm:max-w-[250px] mx-auto">
                 <p className="font-display-serif text-[10px] tracking-[0.26em] uppercase text-[#9E7834]">
                   QS. Ar-Rum : 21
                 </p>
-                <p className="font-serif text-[15px] sm:text-base leading-relaxed text-[#3D0814]">
+                <p className="font-serif text-[13.5px] sm:text-[14.5px] leading-[1.68] text-[#3D0814]">
                   &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.&rdquo;
                 </p>
               </div>
